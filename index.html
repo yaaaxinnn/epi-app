@@ -612,6 +612,7 @@ button.ufo:hover{text-decoration:underline}
     <li>右上 ＋ 新增卡片：標題、日期（選填）、說明，HTML 和圖片拖進同一個框（或點選、Ctrl+V 貼上圖片，可多選），按 Save 時上傳到 epi-data：HTML 在 <code>library/代碼/</code>，圖片在 <code>library/代碼/img/</code></li>
     <li>卡片上的 📄 和 🖼️ 都是小標籤：點 📄 全螢幕開 HTML，點 🖼️ 看大圖；圖片可以各加一行小說明</li>
     <li>要開新分頁：全螢幕頂列的 ↗；新分頁右上角的 ✕ 會先同步再關閉</li>
+    <li>網頁連結：✎ 裡的 <strong>🔗附件</strong> 填名稱和網址，卡片上會出現「🔗 名稱」小標籤（沒填名稱就顯示網站名稱），點了開新分頁</li>
     <li><strong>＋ 空白筆記頁</strong>（在卡片表單的 📎 框下面）：填名稱就用內建模板建一頁筆記頁，裡面可以自己一層層加卡片，資料跟著同步</li>
     <li>卡片的 ✎ 可以改內容、再加 HTML 或圖片；長按 ✕ 從卡片移除（repo 裡的檔案不會刪，到 Settings 清理）</li>
     <li>重新上傳同檔名的 HTML 時，舊版先另存成 <code>檔名.old-日期.html</code>，頁面資料也先備份一份，不會直接蓋掉</li>
@@ -911,7 +912,7 @@ button.ufo:hover{text-decoration:underline}
 
   <div class="kdgroup setg">使用說明<button class="kx" data-setg="help" aria-expanded="false" title="展開"></button></div>
   <div class="setbody" id="sg-help" style="display:none"><div id="helpBox"></div></div>
-  <p class="hint" id="appVer" style="text-align:center;margin:22px 0 4px;font-family:var(--mono);font-size:11px;color:var(--faint)">Epi_Yaxin 1.4 · 2026-10-14</p>
+  <p class="hint" id="appVer" style="text-align:center;margin:22px 0 4px;font-family:var(--mono);font-size:11px;color:var(--faint)">Epi_Yaxin 1.5 · 2026-10-20</p>
 
 </section>
 
@@ -1468,6 +1469,7 @@ function renderTrash(){
 }
 async function doHold(spec){
   const i=spec.indexOf('|'),t=spec.slice(0,i),id=spec.slice(i+1);
+  if(t==='ulk'){if(uDraft&&uDraft.links){uDraft.links.splice(+id,1);uDraft.lkOpen=true;renderUnitForm()}return}
   if(t==='ucourse'){const n=(S.units||[]).filter(u=>u.cid===id).length;
     if(n){toast('這個主題還有 '+n+' 張卡片，先刪掉或改到別的主題');return}
     if(ucSel===id)libPick('')}
@@ -1630,21 +1632,25 @@ function unitItem(u){
     const tip='全螢幕開啟'+(rec&&rec.at?'（頁面資料上次同步 '+libTime(rec.at)+'）':'');
     return `<button class="uimg uhtml" data-ufopen="${esc(f.fid)}" title="${esc(tip)}">📄 ${esc(f.name||f.path)}</button>`}).join('');
   const pics=im.map((g,i)=>`<button class="uimg" data-uimg="${esc(u.id)}|${esc(g.iid)}" title="點一下看圖">🖼️ ${esc(g.cap||('圖 '+(i+1)))}</button>`).join('');
+  const lks=(u.links||[]).filter(l=>l&&l.url).map(l=>`<button class="uimg uhtml" data-open="${esc(l.url)}" title="${esc(l.url)}（開新分頁）">🔗 ${esc(l.label||ulHost(l.url))}</button>`).join('');
   return `<div class="item unit" id="u-${esc(u.id)}">
     <div class="uhead">${u.date?`<span class="udt">${esc(uDate(u.date))}</span>`:''}<span class="uti">${esc(u.title||'(未命名)')}</span>
       <span class="cxg"><button class="cx e" data-uedit="${esc(u.id)}" title="編輯">✎</button><button class="cx" data-hold="unit|${esc(u.id)}" title="長按 1.5 秒刪除">✕</button></span></div>
     ${u.note?`<div class="mdview unote">${md(u.note)}</div>`:''}
-    ${html||pics?`<div class="uimgs">${html}${pics}</div>`:''}</div>`;
+    ${html||lks||pics?`<div class="uimgs">${html}${lks}${pics}</div>`:''}</div>`;
 }
 
+/* 網頁連結：沒寫 http(s):// 就補 https://；其他協定（javascript: 之類）不收 */
+function ulNorm(u){u=String(u||'').trim();if(!u)return'';if(/^https?:\/\//i.test(u))return u;if(/^[a-z][a-z0-9+.\-]*:(?!\d)/i.test(u))return null;return 'https://'+u.replace(/^\/+/,'')}
+function ulHost(u){try{return new URL(u).hostname.replace(/^www\./,'')||u}catch(e){return u}}
 /* ---------- 卡片表單：主題、日期、標題、說明、HTML 與圖片（同一個拖放區） ---------- */
 function unitOpen(id){
   if(!ucs().length){toast('先建立主題');ucOpen(null,'new');return}
   editUnit=id||null;upFiles=[];upImgs=[];
   if(id){const u=(S.units||[]).find(x=>x.id===id);if(!u)return;
     const caps={};(u.imgs||[]).forEach(g=>{caps[g.iid]=g.cap||''});
-    uDraft={cid:u.cid,title:u.title||'',date:u.date||'',note:u.note||'',caps}}
-  else uDraft={cid:ucGet(ucSel)?ucSel:ucSorted()[0].id,title:'',date:'',note:'',caps:{}};
+    uDraft={cid:u.cid,title:u.title||'',date:u.date||'',note:u.note||'',caps,links:(u.links||[]).map(l=>({id:l.id||uid(),label:l.label||'',url:l.url||''})),lkOpen:(u.links||[]).some(l=>l&&l.url)}}
+  else uDraft={cid:ucGet(ucSel)?ucSel:ucSorted()[0].id,title:'',date:'',note:'',caps:{},links:[],lkOpen:false};
   document.getElementById('upState').textContent='';
   renderUnitForm();show('unitForm',true);
   const f=document.getElementById('unitForm');if(f.scrollIntoView)f.scrollIntoView({block:'nearest'});
@@ -1653,6 +1659,7 @@ function unitOpen(id){
 function unitClose(){show('unitForm',false);editUnit=null;uDraft=null;upFiles=[];upImgs=[]}
 function renderUnitForm(){
   const d=uDraft;if(!d)return;
+  if(!Array.isArray(d.links))d.links=[];if(!d.links.length)d.links.push({id:uid(),label:'',url:''});
   const u=editUnit&&(S.units||[]).find(x=>x.id===editUnit),have=u?(u.files||[]):[],imgs=u?(u.imgs||[]):[];
   const kb=n=>Math.max(1,Math.round((n||0)/1024))+' KB';
   document.getElementById('unitFormBody').innerHTML=`
@@ -1677,7 +1684,14 @@ function renderUnitForm(){
       ${d.nb==null?`<div style="margin-top:8px"><button class="btn ghost mini" type="button" data-nbnew="1">＋ 空白筆記頁</button></div>`
         :`<div class="nbrow"><label class="f"><span>筆記頁名稱</span><input type="text" data-nbname="1" value="${esc(d.nb)}"></label>
           <button class="btn ghost mini" type="button" data-nbx="1">取消</button><button class="btn mini" type="button" data-nbok="1">加入</button></div>`}
-    </div>`;
+    </div>
+    <details class="fold" id="ulkFold" style="margin:4px 0 6px"${d.lkOpen?' open':''}><summary>🔗附件</summary>
+      ${d.links.map((l,i)=>`<div class="lrow">
+        <input type="text" data-ulk="${i}|label" value="${esc(l.label)}" style="flex:0 0 22%" title="名稱（沒填就顯示網站名稱）">
+        <input type="text" data-ulk="${i}|url" value="${esc(l.url)}" style="flex:1" title="網址">
+        <button class="x" type="button" data-hold="ulk|${i}" title="長按 1.5 秒刪除" style="font-size:12px">✕</button></div>`).join('')}
+      <div class="row" style="margin-top:4px"><span class="spacer"></span><button class="iconb" type="button" data-ulknew="1" title="再新增一列">＋</button></div>
+    </details>`;
   libThumbs(document.getElementById('unitFormBody'));
 }
 const uForm=document.getElementById('unitForm');
@@ -1686,6 +1700,7 @@ uForm.addEventListener('input',e=>{
   if((f=e.target.closest('[data-ud]'))&&f.tagName!=='SELECT'){uDraft[f.dataset.ud]=f.value;return}
   if((f=e.target.closest('[data-ucap]'))){uDraft.caps[f.dataset.ucap]=f.value;return}
   if((f=e.target.closest('[data-nbname]'))){uDraft.nb=f.value;return}
+  if((f=e.target.closest('[data-ulk]'))){const[i,k]=f.dataset.ulk.split('|');if(uDraft.links[+i])uDraft.links[+i][k]=f.value;return}
   if((f=e.target.closest('[data-qcap]'))&&upImgs[+f.dataset.qcap])upImgs[+f.dataset.qcap].cap=f.value;
 });
 uForm.addEventListener('change',e=>{
@@ -1699,10 +1714,13 @@ uForm.addEventListener('click',e=>{
   if((b=e.target.closest('[data-adrop]'))){document.getElementById('ua-file').click();return}
   if((b=e.target.closest('[data-updel]'))){upFiles.splice(+b.dataset.updel,1);renderUnitForm();return}
   if((b=e.target.closest('[data-qdel]'))){upImgs.splice(+b.dataset.qdel,1);renderUnitForm();return}
+  if((b=e.target.closest('[data-ulknew]'))){uDraft.links.push({id:uid(),label:'',url:''});uDraft.lkOpen=true;renderUnitForm();
+    const r=document.querySelectorAll('#unitForm [data-ulk$="|label"]');if(r.length)r[r.length-1].focus();return}
   if((b=e.target.closest('[data-nbnew]'))){uDraft.nb=String(uDraft.title||'').trim();renderUnitForm();const x=document.querySelector('#unitForm [data-nbname]');if(x)x.focus();return}
   if((b=e.target.closest('[data-nbx]'))){uDraft.nb=null;renderUnitForm();return}
   if((b=e.target.closest('[data-nbok]'))){nbMake(uDraft.nb);return}
 });
+uForm.addEventListener('toggle',e=>{if(uDraft&&e.target.id==='ulkFold')uDraft.lkOpen=e.target.open},true);
 uForm.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest&&e.target.closest('[data-nbname]')){e.preventDefault();nbMake(uDraft&&uDraft.nb)}});
 /* ＋ 空白筆記頁：讀網站上的 templates/notebook.html，填好名稱與一個新的資料庫名稱，排進上傳佇列 */
 async function nbMake(name){
@@ -1749,7 +1767,9 @@ document.getElementById('saveUnit').onclick=async()=>{
   if(!d.cid||!ucGet(d.cid)){toast('請選主題');return}
   if(!String(d.title).trim()){toast('請填標題');return}
   if((upFiles.length||upImgs.length)&&!ghOn()){toast('要上傳檔案請先在 Settings 設定 GitHub 同步');return}
-  const o={cid:d.cid,title:String(d.title).trim(),date:d.date||'',note:d.note||'',mtime:Date.now()};
+  const lk=(d.links||[]).filter(l=>String(l.url||'').trim()).map(l=>({id:l.id||uid(),label:String(l.label||'').trim(),url:ulNorm(l.url)}));
+  if(lk.some(l=>l.url===null)){toast('有網址格式不對（只收 http／https 網址）');d.lkOpen=true;renderUnitForm();return}
+  const o={cid:d.cid,title:String(d.title).trim(),date:d.date||'',note:d.note||'',links:lk,mtime:Date.now()};
   let u;
   if(editUnit){u=(S.units||[]).find(x=>x.id===editUnit);if(u)Object.assign(u,o)}
   else{if(!Array.isArray(S.units))S.units=[];u=Object.assign({id:'u'+uid(),created:Date.now(),files:[],imgs:[]},o);S.units.push(u);editUnit=u.id}
@@ -4844,6 +4864,7 @@ document.getElementById('helpBox').innerHTML=`
   <li><strong>HTML 和圖片拖進同一個 📎 框</strong>，或點一下選檔、在表單裡 Ctrl+V 貼上截圖，可一次多個，App 依類型自動分。按 Save 才上傳。</li>
   <li>每張圖可以加一行小說明，卡片上只顯示「🖼️ 小說明」，點了才放大（‹ › 或 ← → 換張、Esc 關閉）。</li>
   <li>卡片的 ✎ 可以改內容、再加檔案、改圖片小說明；<strong>長按 ✕</strong> 從卡片移除 HTML 或圖片（repo 裡的檔案還在，到 Settings 清理）。</li>
+  <li><strong>🔗附件</strong>：放網頁連結，左邊名稱、右邊網址（沒寫 https:// 會自動補）。卡片上顯示成和 📄 一樣的「🔗 名稱」小標籤，沒填名稱就顯示網站名稱；點了開新分頁（外部網站多半不讓放進全螢幕檢視）。</li>
   <li><strong>＋ 空白筆記頁</strong>（📎 框下面）：填名稱、按「加入」再按 Save，就用內建模板建一頁筆記頁，見下面「筆記頁」。</li>
 </ul>
 <table><thead><tr><th>檔案</th><th>存在 epi-data 的哪裡</th></tr></thead><tbody>

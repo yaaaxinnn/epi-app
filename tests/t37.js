@@ -1,4 +1,4 @@
-// 1.4：筆記頁表格英文單字不從中間切斷（td word-break:normal、min-width:7em；.tw 與 .katex-display position:relative，手機不會整頁橫捲）；沿用 1.3：筆記頁模板目錄拖曳／長按選單、移到…與位置、摘要修正、seed.moves（模板本身由 nbtest.js 實機測）；使用說明補上；沿用 1.2：Library ＋ 空白筆記頁（templates/notebook.html）、覆蓋同名 HTML 前另存 .old-日期.html 與 .data.backup、頁面資料比雲端少一半以上先問；沿用 1.1：Review 每日複習開關（暫停時不顯示紅點、打開時到期日順延）、評分會蓋 mtime（跨裝置同步）、Notes 內容空著的 ● 變酒紅色、使用說明改成列點與表格、Library 說明 ☁️／長按 ✕／img 路徑；沿用 1.0：HTML 與圖片同一個拖放區、卡片上都是小標籤（沒有 ↗）、右欄一列兩張、🖼️、搜尋框提示字加回來、Settings 說明更新；沿用 v52：說明區可放圖片（拖曳、選檔、貼上，小說明、點開才看大圖）、HTML 區不再手填路徑、全站拿掉輸入框提示字；沿用 v51：Library 左右兩欄（左主題、右卡片）、卡片概覽、指定閱讀拿掉、HTML 在表單裡上傳；沿用 v49：拿掉 Guide、頁面資料（IndexedDB）同步到 .data.json、兩台裝置還原與衝突
+// 1.5：Library 卡片可放網頁連結（🔗附件；卡片上是和 📄 一樣的「🔗 名稱」小標籤，點了開新分頁）；沿用 1.4：筆記頁表格英文單字不從中間切斷（td word-break:normal、min-width:7em；.tw 與 .katex-display position:relative，手機不會整頁橫捲）；沿用 1.3：筆記頁模板目錄拖曳／長按選單、移到…與位置、摘要修正、seed.moves（模板本身由 nbtest.js 實機測）；使用說明補上；沿用 1.2：Library ＋ 空白筆記頁（templates/notebook.html）、覆蓋同名 HTML 前另存 .old-日期.html 與 .data.backup、頁面資料比雲端少一半以上先問；沿用 1.1：Review 每日複習開關（暫停時不顯示紅點、打開時到期日順延）、評分會蓋 mtime（跨裝置同步）、Notes 內容空著的 ● 變酒紅色、使用說明改成列點與表格、Library 說明 ☁️／長按 ✕／img 路徑；沿用 1.0：HTML 與圖片同一個拖放區、卡片上都是小標籤（沒有 ↗）、右欄一列兩張、🖼️、搜尋框提示字加回來、Settings 說明更新；沿用 v52：說明區可放圖片（拖曳、選檔、貼上，小說明、點開才看大圖）、HTML 區不再手填路徑、全站拿掉輸入框提示字；沿用 v51：Library 左右兩欄（左主題、右卡片）、卡片概覽、指定閱讀拿掉、HTML 在表單裡上傳；沿用 v49：拿掉 Guide、頁面資料（IndexedDB）同步到 .data.json、兩台裝置還原與衝突
 const {JSDOM}=require('jsdom');const fs=require('fs');const fidb=require('fake-indexeddb');
 const html=fs.readFileSync('/home/claude/index.html','utf8');
 const TPL=fs.readFileSync('/home/claude/epi-app/templates/notebook.html','utf8');
@@ -244,7 +244,7 @@ const blobText=b=>new Promise(r=>{const fr=new b.constructor===undefined?null:nu
  const op=A.eval('orphans').map(o=>o.path).sort().join('|');
  t('清理列出沒人指向的 HTML 與 Library 圖片（.data.json 不列）',()=>op===['library/causal/slides.html','library/causal/unused.html',U1.imgs.length?Object.keys(REPO).find(p=>p.includes('/img/')&&p!==U1.imgs[0].path):''].sort().join('|')||op);
  const hb=$('#helpBox').innerHTML;
- t('版本標示 1.4',()=>$('#appVer').textContent.includes('Epi_Yaxin 1.4'));
+ t('版本標示 1.5',()=>$('#appVer').textContent.includes('Epi_Yaxin 1.5'));
  t('Settings 說明補上 Library',()=>$('#tipGh').textContent.includes('library/')&&$('#tipData').textContent.includes('不含檔案')&&$('#tipClean').textContent.includes('Library'));
  t('使用說明：資料夾圖有 library/、沒有 Guide、Textbooks 改 📕',()=>{const h=$('#helpBox').innerHTML;return h.includes('<code>library/代碼/</code>')&&h.includes('<code>tests/</code>')&&!h.includes('Guide')&&h.includes('<summary>📕 Textbooks</summary>')});
  t('HELP：📚 Library、八個分頁、同步說明、沒有 Guide',()=>hb.includes('<summary>📚 Library</summary>')&&hb.includes('八個分頁在做什麼')&&hb.includes('.data.backup-日期.json')&&!hb.includes('📑 Guide')&&!/<strong>Guide<\/strong>/.test(hb));
@@ -384,6 +384,41 @@ const blobText=b=>new Promise(r=>{const fr=new b.constructor===undefined?null:nu
  t('使用說明：目錄拖曳、手機長按、選位置、moves',()=>hb4.includes('左邊目錄調整順序')&&hb4.includes('手機長按一列 0.5 秒')&&hb4.includes('不會一律排到最後')&&hb4.includes('<code>moves</code>'));
  t('模板有目錄拖曳、長按選單、位置、moves',()=>TPL.includes('function applyMoves')&&TPL.includes('function moveTo')&&TPL.includes('id="mvdlg"')&&TPL.includes('data-f="pos"')&&TPL.includes('function stripCode'));
  t('模板表格：單字不切斷、每欄至少 7em、捲動框裝得住隱藏的公式文字',()=>TPL.includes('word-break:normal;overflow-wrap:break-word;min-width:7em')&&TPL.includes('.md .tw{overflow-x:auto;margin:.6em 0;position:relative}'));
+
+ // ── 1.5：Library 網頁連結 ──
+ A.eval("libPick('ucA');renderLib()");
+ click($('#addUnitBtn'));await sleep(50);
+ type($('#unitForm [data-ud="title"]'),'連結測試');
+ const fold=()=>$('#ulkFold');
+ t('表單有 🔗附件 折疊區，預設收著、一列空白、沒有提示字',()=>!!fold()&&!fold().open&&fold().querySelectorAll('.lrow').length===1&&!fold().querySelector('[placeholder]'));
+ type($('#unitForm [data-ulk="0|label"]'),'因果推論講義');type($('#unitForm [data-ulk="0|url"]'),'https://example.org/causal');
+ click($('#unitForm [data-ulknew]'));await sleep(30);
+ t('＋ 再加一列，折疊區保持打開',()=>fold().open&&fold().querySelectorAll('.lrow').length===2&&$('#unitForm [data-ulk="0|url"]').value==='https://example.org/causal');
+ type($('#unitForm [data-ulk="1|url"]'),'www.youtube.com/watch?v=abc');
+ click($('#unitForm [data-ulknew]'));await sleep(30);
+ await A.eval("doHold('ulk|2')");
+ t('長按 ✕ 刪掉一列',()=>fold().querySelectorAll('.lrow').length===2);
+ click($('#unitForm [data-ulknew]'));await sleep(30);
+ click($('#saveUnit'));await sleep(300);
+ const LU=S.units.find(u=>u.title==='連結測試');
+ t('Save：沒寫 https:// 自動補、空白列不存',()=>!!LU&&LU.links.length===2&&LU.links[0].label==='因果推論講義'&&LU.links[0].url==='https://example.org/causal'&&LU.links[1].url==='https://www.youtube.com/watch?v=abc'&&LU.links[1].label===''||JSON.stringify(LU&&LU.links));
+ const pills=()=>[...D.querySelectorAll('#u-'+LU.id+' .uimgs button')].map(b=>b.textContent.trim());
+ t('卡片上：🔗 小標籤和 📄 同樣式；沒填名稱顯示網站名稱',()=>{const p=pills(),b=D.querySelector('#u-'+LU.id+' .uimgs button');return p.join('|')==='🔗 因果推論講義|🔗 youtube.com'&&b.classList.contains('uimg')&&b.classList.contains('uhtml')&&b.title.includes('https://example.org/causal')||p.join('|')});
+ const op0=A.__opened.length;click(D.querySelector('#u-'+LU.id+' .uimgs button'));await sleep(30);
+ t('點 🔗 開新分頁到那個網址',()=>A.__opened.length===op0+1&&A.__opened[A.__opened.length-1].location.href==='https://example.org/causal');
+ // 有 HTML 與圖片的卡片：順序 📄 → 🔗 → 🖼️
+ click($('#u-'+U1.id+' [data-uedit]'));await sleep(50);
+ t('編輯沒有連結的卡片：折疊區收著',()=>!fold().open);
+ type($('#unitForm [data-ulk="0|url"]'),'localhost:3000/notes');click($('#saveUnit'));await sleep(300);
+ const U1p=[...D.querySelectorAll('#u-'+U1.id+' .uimgs button')].map(b=>b.textContent.trim()[0]+b.textContent.trim()[1]);
+ t('順序：📄 → 🔗 → 🖼️；localhost:3000 當成網址',()=>{const k=U1p.map(x=>x.startsWith('📄')?'H':x.startsWith('🔗')?'L':'I').join('');return /^H+L+I+$/.test(k)&&S.units.find(u=>u.id===U1.id).links[0].url==='https://localhost:3000/notes'||k});
+ click($('#u-'+LU.id+' [data-uedit]'));await sleep(50);
+ t('再編輯：已存的連結都在、折疊區打開',()=>fold().open&&$('#unitForm [data-ulk="1|url"]').value==='https://www.youtube.com/watch?v=abc');
+ type($('#unitForm [data-ulk="1|url"]'),'javascript:alert(1)');click($('#saveUnit'));await sleep(200);
+ t('不收 javascript: 之類的網址，表單不關',()=>toastTxt().includes('網址格式不對')&&$('#unitForm').style.display===''&&S.units.find(u=>u.id===LU.id).links[1].url==='https://www.youtube.com/watch?v=abc');
+ click($('#cancelUnit'));
+ t('Library ⓘ 與使用說明提到 🔗附件',()=>$('#tipLib').textContent.includes('🔗附件')&&$('#helpBox').innerHTML.includes('<strong>🔗附件</strong>：放網頁連結'));
+ t('連結跟著卡片同步（合併時取較新的）',()=>{const u=S.units.find(x=>x.id===LU.id);A.eval(`mergeState({units:[Object.assign({},S.units.find(x=>x.id==='${LU.id}'),{links:[{id:'z',label:'新',url:'https://new.example'}],mtime:Date.now()+5000})]})`);return S.units.find(x=>x.id===LU.id).links[0].url==='https://new.example'});
  t('全分頁可切換',()=>{$$('#tabs button').forEach(b=>click(b));return A.__errs.length===0||A.__errs.join('|')});
  await sleep(400);
  const sv=JSON.parse(A.localStorage.getItem('epi-yaxin'));
