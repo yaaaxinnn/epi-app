@@ -162,7 +162,7 @@ setTimeout(async()=>{
  // ── HELP ──
  t('HELP 有資格考說明',()=>src.includes('<h4>資格考（考古題）</h4>'));
  t('HELP Review 有考古卡說明',()=>src.includes('🎓 考古卡</strong>由 Notes'));
- t('HELP 修正為退兩級',()=>src.includes('答「不會」退兩級')&&!src.includes('答「不會」歸零'));
+ t('HELP 評分說明（2.0 起是 不會／？／會，不會回到 0）',()=>src.includes('評分：不會／？／會')&&src.includes('<td>不會</td><td>回到 0</td>'));
 
  await sleep(400);
  const sv=JSON.parse(W.localStorage.getItem('epi-yaxin'));

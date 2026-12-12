@@ -200,9 +200,6 @@ details.fold.right > summary{text-align:right;font-size:21px;padding:7px 2px;lin
 .meta{font-size:12.5px;color:var(--muted);font-family:var(--mono)}
 .bar{height:3px;background:var(--line);border-radius:2px;overflow:hidden;flex:1}
 .bar > i{display:block;height:100%;background:var(--ac);border-radius:2px}
-.barrow{display:flex;align-items:center;gap:9px;margin-top:8px}
-.barrow .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.05em;color:var(--muted);width:58px;flex:0 0 auto}
-.barrow .val{font-family:var(--mono);font-size:11.5px;color:var(--muted);flex:0 0 auto;min-width:56px;text-align:right}
 .srch{position:relative;flex:1;min-width:150px}
 .srch input{width:100%;padding:7px 28px 7px 10px;font-size:13.5px;border-radius:8px}
 .srch .clr{position:absolute;right:4px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--faint);font-size:14px;padding:2px 6px;cursor:pointer}
@@ -210,34 +207,7 @@ details.fold.right > summary{text-align:right;font-size:21px;padding:7px 2px;lin
 .tagbar button{font-size:11.5px;padding:3px 9px;border-radius:20px;background:var(--surface);border:1px solid var(--line);color:var(--muted);font-family:var(--mono)}
 .tagbar button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
 .tagbar .cnt{opacity:.6;margin-left:4px}
-.theme{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);margin-bottom:10px;overflow:hidden}
-.th-head{padding:12px 14px;display:flex;gap:12px;align-items:center;cursor:pointer}
-.th-head:hover{background:var(--surface-2)}
-.th-emo{font-size:20px;line-height:1;flex:0 0 auto;display:flex;align-items:center;justify-content:center;width:26px;height:26px}
-.th-name{flex:1;min-width:0}
-.th-name .en{font-size:14.5px;font-weight:600;line-height:1.3}
-.th-name .zh{font-size:12.5px;color:var(--muted)}
-.th-body{padding:0 14px 14px;display:none}
-.theme.open .th-body{display:block}
-.srcgrp{margin-top:10px}
 .srclab{font-size:11px;color:var(--faint);font-family:var(--mono);letter-spacing:.05em;margin-bottom:5px}
-.secs{display:flex;flex-direction:column;gap:4px}
-.secwrap{display:flex;gap:4px;align-items:stretch}
-.sec{display:flex;gap:8px;align-items:flex-start;text-align:left;flex:1;min-width:0;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);border-radius:7px;padding:6px 9px;font-size:13px;line-height:1.4}
-.sec .num{font-family:var(--mono);font-size:11px;color:var(--faint);flex:0 0 auto;min-width:40px;padding-top:1px}
-.sec .ttl{flex:1}
-.sec .st{font-family:var(--mono);font-size:10px;flex:0 0 auto;color:var(--faint);padding-top:2px}
-.sec.s1{background:var(--amber-soft);border-color:var(--amber-mid)}
-.sec.s1 .num,.sec.s1 .st{color:var(--amber)}
-.sec.s2{background:var(--ac-soft);border-color:var(--ac-mid)}
-.sec.s2 .num,.sec.s2 .st,.sec.s2 .ttl{color:var(--ac)}
-.npen{flex:0 0 auto;border:none;background:none;padding:0 6px;color:var(--faint);font-size:13px;min-width:0}
-.npen.has{color:var(--ac)}
-.npen[aria-expanded="true"]{color:var(--ac);font-weight:700}
-.npanel{border:1px solid var(--line-strong);border-radius:8px;padding:11px 12px;margin:4px 0 6px;background:var(--surface-2)}
-.stagehdr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:26px 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line-strong)}
-.stagehdr .sn{font-size:15px;font-weight:700;color:var(--ink)}
-.stagehdr .sv{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
 table{border-collapse:collapse}
 .tablewrap table{min-width:900px;font-size:13px}
@@ -368,9 +338,6 @@ table.tt .pt{font-family:var(--mono);font-size:8.5px;color:var(--faint);line-hei
 .blockhead .seg{height:17px;border-radius:5px}
 .rv{cursor:pointer}
 .rv .ans{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14.5px;line-height:1.6}
-.grade{display:flex;gap:8px;margin-top:12px}
-.grade button{flex:1;padding:11px;border-radius:8px;font-weight:500;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--muted)}
-.grade button.good{background:var(--ac);border-color:var(--ac);color:#fff}
 .flipcue{font-size:12px;color:var(--faint);margin-top:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;z-index:120;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
@@ -437,6 +404,205 @@ button.ufo:hover{text-decoration:underline}
 #uvSyncSt{font-family:var(--mono);font-size:11px;color:var(--faint);white-space:nowrap}
 #libAsk{z-index:130;align-items:center;justify-content:center;background:rgba(30,26,22,.45)}
 #libAsk .card{max-width:430px;width:100%;margin:0}
+/* ===== 2.0 讀書（Textbooks）與複習（Review）：左側目錄，窄螢幕改抽屜 ===== */
+:root{--hdrH:96px}
+.stwrap{display:grid;grid-template-columns:236px minmax(0,1fr);gap:16px;align-items:start}
+.stnav{position:sticky;top:calc(var(--hdrH) + 10px);max-height:calc(100vh - var(--hdrH) - 22px);overflow-y:auto;
+  background:var(--cream-soft);border:1px solid var(--line);border-radius:12px;padding:10px 8px 12px;
+  scrollbar-width:thin;overscroll-behavior:contain}
+.stnav .navhd{display:flex;align-items:center;gap:6px;padding:2px 4px 8px}
+.stnav .navhd b{flex:1;font-size:13px;color:var(--ac);letter-spacing:.02em}
+.stnav .navx{display:none;background:none;border:0;font-size:20px;color:var(--muted);padding:2px 8px;line-height:1}
+.stnav .srch{min-width:0;margin:0 2px 8px}
+.stnav .srch input{width:100%;font-size:13px;padding:6px 26px 6px 9px}
+.stprog{margin:0 4px 10px;padding:8px 9px;background:var(--surface);border:1px solid var(--line);border-radius:9px}
+.stprog .pr{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;color:var(--muted);line-height:1.9}
+.stprog .pr .lb{flex:0 0 52px}
+.stprog .pr .bar{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.stprog .pr .bar i{display:block;height:100%;background:var(--ac);border-radius:3px;transition:width .3s}
+.stprog .pr .v{flex:0 0 auto;min-width:44px;text-align:right}
+.stgrp{margin-top:6px}
+.stgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;padding:6px 6px 4px;
+  font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.03em}
+.stgrp>summary::-webkit-details-marker{display:none}
+.stgrp>summary .gc{margin-left:auto;font-family:var(--mono);font-weight:400;color:var(--faint);font-size:10px}
+.stgrp>summary::before{content:'▸';font-size:9px;color:var(--faint);transition:transform .15s}
+.stgrp[open]>summary::before{transform:rotate(90deg)}
+.wk{display:flex;width:100%;align-items:center;gap:7px;text-align:left;background:none;border:0;border-radius:8px;
+  padding:6px 7px;color:var(--ink);font-size:13px;line-height:1.35;cursor:pointer}
+.wk:hover{background:var(--surface-2)}
+.wk[aria-current="true"]{background:var(--surface);box-shadow:0 0 0 1px var(--ac-mid) inset}
+.wk .wn{flex:0 0 30px;font-family:var(--mono);font-size:10.5px;color:var(--faint)}
+.wk[aria-current="true"] .wn{color:var(--ac);font-weight:500}
+.wk .wt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wk.buf .wt{color:var(--muted)}
+.wk .dots{flex:0 0 auto;display:inline-flex;gap:2px}
+.wk .dots i{width:6px;height:6px;border-radius:50%;background:var(--line-strong)}
+.wk .dots i.s1{background:var(--amber)}
+.wk .dots i.s2{background:var(--pine)}
+.wk .qn{flex:0 0 auto;font-family:var(--mono);font-size:10px;color:var(--wine);font-weight:600}
+.wk .now{flex:0 0 auto;font-size:9.5px;color:#fff;background:var(--ac);border-radius:9px;padding:0 6px;line-height:16px}
+.vnav{display:flex;width:100%;align-items:center;gap:9px;text-align:left;background:none;border:0;border-radius:9px;
+  padding:9px 10px;color:var(--ink);font-size:14px;cursor:pointer}
+.vnav:hover{background:var(--surface-2)}
+.vnav[aria-current="true"]{background:var(--surface);box-shadow:0 0 0 1px var(--ac-mid) inset;color:var(--ac);font-weight:600}
+.vnav .vc{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:400}
+.vnav .vc.hot{color:#fff;background:var(--clay);border-radius:9px;padding:0 7px;line-height:18px}
+.stbar{display:none}
+.stscrim{display:none}
+.stmain{min-width:0}
+/* 週的大標 */
+.wkhero{background:linear-gradient(135deg,var(--ac-soft),var(--surface) 70%);border:1px solid var(--ac-mid);
+  border-radius:16px;padding:18px 18px 15px;margin-bottom:14px}
+.wkhero .kick{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-family:var(--mono);font-size:11.5px;color:var(--ac)}
+.wkhero .kick .now{font-family:var(--sans);font-size:11px;color:#fff;background:var(--ac);border-radius:10px;padding:1px 8px}
+.wkhero h2{font-size:22px;line-height:1.35;margin:6px 0 4px;font-weight:700}
+.wkhero .rng{font-size:13.5px;color:var(--muted);line-height:1.55}
+.wkhero .stats{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.stat{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 10px;border-radius:20px;background:var(--surface);
+  border:1px solid var(--line);color:var(--muted)}
+.stat b{font-family:var(--mono);font-weight:600;color:var(--ink)}
+.stat.q{border-color:#E2C2C7;color:var(--wine)}.stat.q b{color:var(--wine)}
+.wkpn{display:flex;gap:8px;margin:16px 0 4px}
+.wkpn button{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;
+  font-size:13px;color:var(--muted);text-align:left;line-height:1.4}
+.wkpn button:last-child{text-align:right}
+.wkpn button b{display:block;font-family:var(--mono);font-size:11px;color:var(--ac);font-weight:500}
+.wkpn button:disabled{visibility:hidden}
+.sth{display:flex;align-items:center;gap:8px;margin:20px 2px 8px;font-size:12px;font-weight:600;color:var(--ac);letter-spacing:.04em}
+.sth::after{content:'';flex:1;height:1px;background:var(--line)}
+.kcard{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ktab{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+.ktab td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.ktab tr:last-child td{border-bottom:0}
+.ktab td:first-child{width:36%;font-family:var(--mono);font-size:13px;color:var(--pine);font-weight:500}
+@media(max-width:520px){.ktab td{display:block;width:auto!important;border-bottom:0;padding:3px 12px}
+  .ktab tr{display:block;padding:7px 0;border-bottom:1px solid var(--line)}.ktab tr:last-child{border-bottom:0}}
+.xlist{margin:0;padding:12px 14px 12px 30px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.7}
+/* 一個小節（一天的閱讀範圍） */
+.stu{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;
+  transition:box-shadow .15s,border-color .15s;scroll-margin-top:calc(var(--hdrH) + 60px)}
+.stu.open{border-color:var(--ac-mid);box-shadow:0 2px 10px rgba(47,86,112,.08)}
+.stu.hasq{border-left:4px solid var(--wine)}
+.stu-h{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 14px;cursor:pointer}
+.stu-h .day{flex:0 0 auto;font-size:12px;font-weight:600;color:#fff;background:var(--ac);border-radius:7px;padding:2px 8px}
+.stu-h .secs{flex:1;min-width:0;font-size:14px;line-height:1.45}
+.stu-h .secs .meta{display:block;font-size:11.5px;color:var(--faint);margin-top:2px;font-family:var(--mono)}
+.stst{flex:0 0 auto;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--muted);border-radius:20px;
+  font-size:12px;padding:3px 10px;white-space:nowrap}
+.stst.s1{background:var(--amber-soft);border-color:var(--amber-mid);color:var(--amber)}
+.stst.s2{background:var(--pine-soft);border-color:var(--pine-mid);color:var(--pine)}
+.qbadge{flex:0 0 auto;font-family:var(--mono);font-size:11px;font-weight:600;color:var(--wine);background:#F5E6E8;border-radius:20px;padding:2px 8px}
+.stu-b{padding:0 14px 14px;border-top:1px solid var(--line)}
+.tool{border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--surface-2);min-width:0}
+.tool .tl{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px}
+.tool .tl .cx{margin-left:auto;font-size:13px}
+.tool .none{font-size:13px;color:var(--faint)}
+.tacts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.tool input,.tool textarea{width:100%;font-size:13px}
+.tool textarea{min-height:90px}
+.golink{display:inline-flex;align-items:center;gap:6px;background:var(--ac);color:#fff;border:0;border-radius:9px;padding:8px 12px;
+  font-size:13.5px;font-weight:500;max-width:100%}
+.golink span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ntbl{margin-top:14px}
+.ntbl .nh,.ntbl .nr{display:grid;grid-template-columns:1.1fr 1.7fr .8fr .9fr 1fr 22px;gap:6px;align-items:start}
+.ntbl .nh{font-size:11.5px;color:var(--muted);font-weight:600;padding:0 2px 5px;border-bottom:1px solid var(--line)}
+.ntbl .nh .qh{color:var(--wine)}
+.ntbl .nr{padding:7px 0;border-bottom:1px dashed var(--line);position:relative}
+.ntbl .nr textarea{width:100%;min-height:38px;resize:none;overflow:hidden;font-size:13.5px;line-height:1.5;padding:6px 8px;
+  border:1px solid transparent;background:var(--surface-2);border-radius:7px}
+.ntbl .nr textarea:focus{outline:none;border-color:var(--ac-mid);background:var(--surface)}
+.ntbl .nr textarea[data-f="c"]{font-weight:600}
+.ntbl .nr textarea[data-f="q"]{background:#FBF1F2}
+.ntbl .nr.hasq textarea[data-f="q"]{border-color:#E2C2C7;color:var(--wine)}
+.ntbl .nr.hasq{background:linear-gradient(90deg,#FBF1F2,transparent 40%)}
+.ntbl .nr .lbm{display:none}
+.ntbl .nr .cx{align-self:center}
+.ntbl .addrow{margin-top:10px}
+.ntbl .flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:#F6EEDC}100%{background:transparent}}
+@media(max-width:700px){
+  .ntbl .nh{display:none}
+  .ntbl .nr{grid-template-columns:1fr 1fr;gap:6px 8px;padding:12px 10px;border:1px solid var(--line);border-radius:11px;margin-bottom:8px;background:var(--surface)}
+  .ntbl .nr .cell{display:block}
+  .ntbl .nr .cell.w{grid-column:1/-1}
+  .ntbl .nr .lbm{display:block;font-size:11px;color:var(--muted);font-weight:600;margin:0 0 3px 2px}
+  .ntbl .nr .cell.q .lbm{color:var(--wine)}
+  .ntbl .nr .cx{position:absolute;top:8px;right:6px}
+}
+.rq{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:9px;scroll-margin-top:calc(var(--hdrH) + 60px)}
+.rq.hasq{border-left:4px solid var(--wine)}
+.rq .qt{font-size:14.5px;font-weight:500;line-height:1.5;margin-bottom:8px}
+.rq .qt .n{font-family:var(--mono);color:var(--ac);margin-right:6px}
+.rq textarea{width:100%;min-height:70px;font-size:14px;line-height:1.55}
+.rq .qq{margin-top:7px}
+.rq .qq span{display:block;font-size:11px;color:var(--wine);font-weight:600;margin:0 0 3px 2px}
+.rq .qq textarea{min-height:38px;background:#FBF1F2;border-color:#EBD4D7}
+.ennote{display:flex;gap:9px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.55;color:var(--muted)}
+.ennote b{color:var(--ink);font-weight:600}
+.sres{display:block;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px;font-size:13.5px;line-height:1.5;color:var(--ink)}
+.sres .w{font-family:var(--mono);font-size:11px;color:var(--ac);margin-right:6px}
+.sres mark{background:#F6EEDC;color:inherit;border-radius:3px;padding:0 1px}
+/* Review */
+.rvsec{display:none}.rvsec.on{display:block}
+.duel{border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden}
+.due{padding:11px 13px;border-bottom:1px solid var(--line);cursor:pointer}
+.due:last-child{border-bottom:0}
+.due:hover{background:var(--surface-2)}
+.due .dq{display:flex;align-items:flex-start;gap:8px;font-size:14.5px;line-height:1.45}
+.due .dq .t{flex:1;min-width:0;font-weight:500}
+.due .src{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}
+.due .qf{color:var(--wine);font-weight:700;font-family:var(--mono)}
+.due .da{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);white-space:pre-wrap;font-size:14px;line-height:1.6}
+.due .da .lab{display:block;font-size:11px;color:var(--muted);font-weight:600;margin-top:6px}
+.due .da .lab:first-child{margin-top:0}
+.due .da .qline{color:var(--wine)}
+.gobk{background:none;border:1px solid var(--ac-mid);color:var(--ac);border-radius:20px;font-size:11.5px;padding:2px 9px}
+.grade3{display:flex;gap:8px;margin-top:12px}
+.grade3 button{flex:1;padding:11px 6px;border-radius:9px;font-weight:600;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--muted);line-height:1.25}
+.grade3 button small{display:block;font-weight:400;font-size:11px;opacity:.85;font-family:var(--mono)}
+.grade3 button.g0{color:var(--clay);border-color:var(--clay-mid);background:var(--clay-soft)}
+.grade3 button.g1{color:var(--amber);border-color:var(--amber-mid);background:var(--amber-soft)}
+.grade3 button.g2{color:#fff;border-color:var(--ac);background:var(--ac)}
+.ov .grade3{width:100%;margin:0}
+.ov .grade3 button{padding:15px 6px}
+.ov-a .lab{display:block;font-size:12px;color:var(--muted);font-weight:600;margin-top:10px}
+.ov-a .lab:first-child{margin-top:0}
+.ov-a .qline{color:var(--wine)}
+.rvhero{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.rvhero .big{font-family:var(--mono);font-size:40px;font-weight:500;line-height:1;color:var(--ac)}
+.rvhero .lbl{font-family:var(--mono);font-size:11.5px;color:var(--muted);letter-spacing:.06em}
+.rvhero .btn{margin-left:auto;padding:11px 20px;font-size:15px;border-radius:10px}
+.gnote{font-size:12.5px;color:var(--muted);line-height:1.6;margin:10px 2px 0}
+.tbgrp{margin-bottom:12px}
+.tbgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 4px;font-size:13.5px;font-weight:600}
+.tbgrp>summary::-webkit-details-marker{display:none}
+.tbgrp>summary .ct{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--faint);font-weight:400}
+@media(max-width:760px){
+  .stwrap{display:block}
+  .stnav{position:fixed;z-index:120;top:0;bottom:0;left:0;width:min(86vw,330px);max-height:none;border-radius:0 16px 16px 0;
+    transform:translateX(-104%);transition:transform .25s ease;padding:calc(10px + env(safe-area-inset-top)) 10px 24px;
+    box-shadow:6px 0 24px rgba(35,32,25,.18);background:var(--cream-soft)}
+  .stnav.on{transform:none}
+  .stnav .navx{display:block}
+  .stscrim.on{display:block;position:fixed;inset:0;z-index:110;background:rgba(35,32,25,.32)}
+  .stbar{display:flex;align-items:center;gap:8px;position:sticky;top:var(--hdrH);z-index:30;background:var(--bg);
+    padding:8px 0 10px;margin:-6px 0 6px}
+  .stbar .tocb{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--line-strong);
+    border-radius:20px;padding:6px 12px;font-size:13px;color:var(--ac);font-weight:600;white-space:nowrap}
+  .stbar .cur{flex:1;min-width:0;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .stbar .pn{background:var(--surface);border:1px solid var(--line);border-radius:50%;width:32px;height:32px;font-size:15px;color:var(--ac);padding:0}
+  .wkhero{padding:15px 14px 13px;border-radius:14px}
+  .wkhero h2{font-size:19px}
+  .stu-h{padding:11px 10px 11px 12px;gap:8px;flex-wrap:wrap}
+  .stu-h .secs{flex-basis:calc(100% - 60px);order:1}
+  .stu-h .day{order:0}
+  .stu-h .stst,.stu-h .qbadge,.stu-h .kx{order:2}
+  .stu-h .stst{margin-left:auto}
+  .stu-b{padding:0 10px 12px}
+  .rvhero .btn{margin-left:0;width:100%}
+}
+@media(min-width:761px) and (max-width:900px){.stwrap{grid-template-columns:200px minmax(0,1fr);gap:12px}}
 </style>
 </head>
 <body>
@@ -530,20 +696,19 @@ button.ufo:hover{text-decoration:underline}
 
 <!-- ========== Textbooks ========== -->
 <section class="panel" id="p-textbooks">
-  <div class="card">
-    <h2 style="font-size:15px">Progress</h2>
-    <div class="barrow"><span class="lbl">READ</span><span class="bar"><i id="mBarRead" style="background:var(--amber)"></i></span><span class="val" id="mValRead">0/0</span></div>
-    <div class="barrow"><span class="lbl">EXPLAIN</span><span class="bar"><i id="mBarExp"></i></span><span class="val" id="mValExp">0/0</span></div>
+  <div class="stwrap">
+    <aside class="stnav" id="tbNav" aria-label="讀書目錄">
+      <div class="navhd"><b>📕 Modern Epidemiology 4e</b><button class="navx" data-drawer="tbNav" aria-label="關閉目錄">✕</button></div>
+      <div class="stprog">
+        <div class="pr"><span class="lb">READ</span><span class="bar"><i id="mBarRead" style="background:var(--amber)"></i></span><span class="v" id="mValRead">0/0</span></div>
+        <div class="pr"><span class="lb">EXPLAIN</span><span class="bar"><i id="mBarExp"></i></span><span class="v" id="mValExp">0/0</span></div>
+      </div>
+      <span class="srch"><input type="text" id="qSec" placeholder="搜尋章節、筆記…"><button class="clr" data-clr="qSec">✕</button></span>
+      <div id="tbWeeks"></div>
+    </aside>
+    <div class="stscrim" data-scrim="tbNav"></div>
+    <div class="stmain" id="tbMain"></div>
   </div>
-  <div class="toolbar">
-    <div class="seg" id="mSeg">
-      <button data-f="book" aria-pressed="true">Book order</button>
-      <button data-f="course" aria-pressed="false">Course order</button>
-      <button data-f="active" aria-pressed="false">In progress</button>
-    </div>
-    <span class="srch"><input type="text" id="qSec" placeholder="搜尋章節…"><button class="clr" data-clr="qSec">✕</button></span>
-  </div>
-  <div id="themeList"></div>
 </section>
 
 
@@ -646,47 +811,68 @@ button.ufo:hover{text-decoration:underline}
 
 <!-- ========== Review ========== -->
 <section class="panel" id="p-review">
-  <div class="card">
-    <div class="row" style="align-items:center">
-      <div style="flex:1"><div style="font-weight:600">每日複習</div><div class="hint" id="revState" style="margin:2px 0 0"></div></div>
-      <button type="button" class="sw" id="revSw" role="switch" aria-checked="true" aria-label="每日複習開關" title="關掉＝暫停：不顯示紅點，打開時到期日順延"></button>
-    </div>
-    <div id="revDue" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-    <div class="row">
-      <div style="flex:1">
-        <div class="mono" style="font-size:12px;color:var(--muted)">DUE TODAY</div>
-        <div class="mono" style="font-size:28px;font-weight:500" id="dueCount">0</div>
+  <div class="stwrap">
+    <aside class="stnav" id="rvNav" aria-label="複習選單">
+      <div class="navhd"><b>🔁 複習</b><button class="navx" data-drawer="rvNav" aria-label="關閉選單">✕</button></div>
+      <div id="rvNavList"></div>
+    </aside>
+    <div class="stscrim" data-scrim="rvNav"></div>
+    <div class="stmain">
+      <div class="stbar"><button class="tocb" data-drawer="rvNav">☰ 選單</button><span class="cur" id="rvCur"></span></div>
+      <div class="rvsec on" data-rvs="today">
+        <div class="card">
+          <div class="row" style="align-items:center">
+            <div style="flex:1"><div style="font-weight:600">每日複習</div><div class="hint" id="revState" style="margin:2px 0 0"></div></div>
+            <button type="button" class="sw" id="revSw" role="switch" aria-checked="true" aria-label="每日複習開關" title="關掉＝暫停：不顯示紅點，打開時到期日順延"></button>
+          </div>
+          <div id="revDue" style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+            <div class="rvhero">
+              <div><div class="lbl">DUE TODAY</div><div class="big" id="dueCount">0</div></div>
+              <div class="mono" style="font-size:12px;color:var(--muted);flex:1;min-width:140px" id="cardTotals"></div>
+              <button class="btn" id="startReview">Start review</button>
+            </div>
+          </div>
+        </div>
+        <div id="dueList"></div>
       </div>
-      <button class="btn" id="startReview">Start review</button>
-    </div>
-    <div class="row" style="margin-top:12px"><span class="mono" style="font-size:12px;color:var(--muted)" id="cardTotals"></span></div>
+      <div class="rvsec" data-rvs="q"><div id="rvQList"></div></div>
+      <div class="rvsec" data-rvs="all">
+        <div class="toolbar"><span class="srch"><input type="text" id="qCard" placeholder="搜尋卡片…"><button class="clr" data-clr="qCard">✕</button></span></div>
+        <div class="sth">📝 從讀書筆記長出來的卡（<span id="genN">0</span>）</div>
+        <div id="genList"></div>
+        <div class="sth">✍️ 手寫卡</div>
+        <div class="toolbar">
+          <div class="seg" id="cSeg">
+            <button data-csort="due" aria-pressed="true">Due first</button>
+            <button data-csort="new" aria-pressed="false">Newest</button>
+            <button data-csort="theme" aria-pressed="false">By theme</button>
+          </div>
+          <button class="iconb" id="addCardBtn" title="新增">＋</button>
+        </div>
+        <div class="card" id="cardForm" style="display:none">
+          <label class="f"><span>Question</span><textarea id="cf-q"></textarea></label>
+          <label class="f"><span>Answer</span><textarea id="cf-a" style="min-height:100px"></textarea></label>
+          <div class="linkrow"><span class="ic" style="font-size:11px;color:var(--muted)">分類</span><select id="cf-theme"></select></div>
+          <div class="saverow"><button class="btn ghost" id="cancelCard">Cancel</button><button class="btn" id="saveCard">Save</button></div>
+        </div>
+        <div id="cardList"></div>
+      </div>
+      <div class="rvsec" data-rvs="exam">
+        <details class="card fold" open><summary>🎓 Exam mode</summary>
+          <div style="margin-top:10px">
+            <p class="hint" style="margin-top:0">整批跑勾選的範圍，不會改動任何卡的到期日。</p>
+            <label class="chk" style="margin-top:10px"><input type="checkbox" id="examPast"><span style="flex:1">🎓 只跑考古題</span><span class="ct" id="examPastN">0</span></label>
+            <label class="chk"><input type="checkbox" id="examEssay"><span style="flex:1">📝 第三階段申論題</span><span class="ct" id="examEssayN">0</span></label>
+            <div class="sth" style="margin-top:14px">讀書筆記卡（依階段）</div>
+            <div id="examStages"></div>
+            <div class="sth" style="margin-top:14px">手寫卡（依主題）</div>
+            <div id="examThemes" style="max-height:260px;overflow-y:auto"></div>
+            <div class="saverow"><button class="btn mini" id="startExam">Start</button></div>
+          </div>
+        </details>
+      </div>
     </div>
   </div>
-  <details class="card fold"><summary>🎓 Exam mode</summary>
-    <div style="margin-top:10px">
-      <p class="hint" style="margin-top:0">整批跑選定主題的所有卡片，不會改動任何卡的到期日。</p>
-      <label class="chk" style="margin-top:10px"><input type="checkbox" id="examPast"><span style="flex:1">🎓 只跑考古題</span><span class="ct" id="examPastN">0</span></label>
-      <div id="examThemes" style="max-height:260px;overflow-y:auto;margin-top:10px"></div>
-      <div class="saverow"><button class="btn mini" id="startExam">Start</button></div>
-    </div>
-  </details>
-  <div class="toolbar">
-    <div class="seg" id="cSeg">
-      <button data-csort="due" aria-pressed="true">Due first</button>
-      <button data-csort="new" aria-pressed="false">Newest</button>
-      <button data-csort="theme" aria-pressed="false">By theme</button>
-    </div>
-    <span class="srch"><input type="text" id="qCard" placeholder="搜尋卡片…"><button class="clr" data-clr="qCard">✕</button></span>
-    <button class="iconb" id="addCardBtn" title="新增">＋</button>
-  </div>
-  <div class="card" id="cardForm" style="display:none">
-    <label class="f"><span>Question</span><textarea id="cf-q"></textarea></label>
-    <label class="f"><span>Answer</span><textarea id="cf-a" style="min-height:100px"></textarea></label>
-    <div class="linkrow"><span class="ic" style="font-size:11px;color:var(--muted)">分類</span><select id="cf-theme"></select></div>
-
-    <div class="saverow"><button class="btn ghost" id="cancelCard">Cancel</button><button class="btn" id="saveCard">Save</button></div>
-  </div>
-  <div id="cardList"></div>
 </section>
 
 <!-- ========== Ideas ========== -->
@@ -889,7 +1075,8 @@ button.ufo:hover{text-decoration:underline}
   <div class="kdgroup setg">分類與清理<button class="qm" data-tip="tipClean" aria-expanded="false" title="說明">ⓘ</button></div>
   <div class="tip" id="tipClean"><strong>分類清單</strong>：三組分類各自獨立（Reading／Questions 與 Notes／KEY DATES）。在下拉選單最下面選「＋ 新增…」就能加。名字可直接改，卡片存的是代號，改名不動資料。內建的只能改名不能刪；刪掉自訂分類時底下項目退回預設，不會被刪。<br>
   <strong>回收桶</strong>：刪掉的卡片保留 30 天。✕ 長按永久刪除單筆，下方可清空整桶。清掉的會記墓碑跟著同步，其他裝置不會送回來。<br>
-  <strong>沒有卡片指向的 HTML 與圖片</strong>：刪掉卡片、或從 Library 卡片移除 HTML／圖片時，repo 裡的檔案不會跟著刪（Reading 的精讀 HTML 也一樣）；重新上傳同檔名 HTML 時另存的 <code>.old-日期.html</code> 也會列在這裡，確定不需要再清掉。需要先設定 GitHub 同步。<span style="color:var(--clay)">清單是「沒有卡片指向」不是「沒用的」，刪前先用 👁 看一眼；刪除無法復原，但 commit 歷史仍留著。</span></div>
+  <strong>沒有卡片指向的 HTML 與圖片</strong>：刪掉卡片、或從 Library 卡片移除 HTML／圖片時，repo 裡的檔案不會跟著刪（Reading 的精讀 HTML 也一樣）；重新上傳同檔名 HTML 時另存的 <code>.old-日期.html</code> 也會列在這裡，確定不需要再清掉。需要先設定 GitHub 同步。<span style="color:var(--clay)">清單是「沒有卡片指向」不是「沒用的」，刪前先用 👁 看一眼；刪除無法復原，但 commit 歷史仍留著。</span><br>
+  <code>lessons/</code> 資料夾裡的講義和讀書計畫不會列在這裡。</div>
   <div class="setbody" id="sg-clean">
     <details class="card fold"><summary>分類清單</summary>
       <div id="catMgr" style="margin-top:6px"></div>
@@ -912,7 +1099,7 @@ button.ufo:hover{text-decoration:underline}
 
   <div class="kdgroup setg">使用說明<button class="kx" data-setg="help" aria-expanded="false" title="展開"></button></div>
   <div class="setbody" id="sg-help" style="display:none"><div id="helpBox"></div></div>
-  <p class="hint" id="appVer" style="text-align:center;margin:22px 0 4px;font-family:var(--mono);font-size:11px;color:var(--faint)">Epi_Yaxin 1.5 · 2026-10-20</p>
+  <p class="hint" id="appVer" style="text-align:center;margin:22px 0 4px;font-family:var(--mono);font-size:11px;color:var(--faint)">Epi_Yaxin 2.0 · 2026-12-12</p>
 
 </section>
 
@@ -1183,7 +1370,7 @@ function migrateProg(){
   S.kdcats=S.kdcats.filter(x=>x.id!=='todo');
   S.kd.forEach(k=>{if(!S.kdcats.some(x=>x.id===k.type))k.type='other'});
 }
-function defaults(){return{v:1,prog:[],gsrc:[],gtopic:[],grow:[],papers:[],themes:{},cards:[],qs:[],mt:[],dirs:[],notes:[],imgs:{},kd:[],courses:[],classes:[],ucourses:[],units:[],gc:'',gcAt:0,gcId:'',gcKey:'',gcPrefix:'*',gcMonths:12,gcAuto:false,gcLast:0,revOn:true,revOffAt:0,revAt:0,trash:[],tomb:{},
+function defaults(){return{v:1,prog:[],gsrc:[],gtopic:[],grow:[],papers:[],themes:{},cards:[],qs:[],mt:[],dirs:[],notes:[],imgs:{},kd:[],courses:[],classes:[],ucourses:[],units:[],gc:'',gcAt:0,gcId:'',gcKey:'',gcPrefix:'*',gcMonths:12,gcAuto:false,gcLast:0,revOn:true,revOffAt:0,revAt:0,trash:[],tomb:{},stu:[],stn:[],sta:[],srs:[],
   tombT:{},kdcats:DEFAULT_KDCATS.map(c=>Object.assign({},c)),tagLib:DEFAULT_TAGS.slice(),cats:DEFAULT_CATS.map(c=>Object.assign({},c)),qcats:DEFAULT_QCATS.map(c=>Object.assign({},c)),lastExport:null,lastBak:null,bakIdx:0}}
 function fmtMD(t){const d=new Date(t);return (d.getMonth()+1)+'/'+d.getDate()}
 function uid(){return Math.random().toString(36).slice(2,9)}
@@ -1340,6 +1527,8 @@ async function load(){
   if(!Array.isArray(S.classes))S.classes=[];
   if(!Array.isArray(S.ucourses))S.ucourses=[];
   if(!Array.isArray(S.units))S.units=[];
+  ['stu','stn','sta','srs'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});
+  migrateCards();
   (S.cards||[]).forEach(c=>{if(!Array.isArray(c.links)){c.links=c.link?[{id:uid(),label:'',url:c.link}]:[]}});
   (S.qs||[]).forEach(q=>{if(!Array.isArray(q.links))q.links=[]});
   Object.values(S.themes||{}).forEach(t=>{Object.values(t.sn||{}).forEach(n=>{
@@ -1421,7 +1610,7 @@ document.addEventListener('click',e=>{
 const BIN={paper:['papers','精讀卡片','title'],card:['cards','複習卡','q'],
   q:['qs','Question','q'],
   mt:['mt','Meeting','date'],dir:['dirs','Direction','title'],note:['notes','Note','title'],kd:['kd','Key date','title'],prog:['prog','Progress','title'],cs:['courses','課表','name'],
-  ucourse:['ucourses','Library 主題','name'],unit:['units','Library 卡片','title']};
+  ucourse:['ucourses','Library 主題','name'],unit:['units','Library 卡片','title'],stn:['stn','讀書筆記','c']};
 function bin(type,obj){
   if(!Array.isArray(S.trash))S.trash=[];
   if(!S.tomb||typeof S.tomb!=='object')S.tomb={};
@@ -1487,6 +1676,8 @@ async function doHold(spec){
   }
   if(t==='paper'){save();renderPapers();renderTrash();toast('已移到回收桶')}
   else if(t==='card'){save();renderCards();updateBadge();renderTrash();toast('已移到回收桶')}
+  else if(t==='stn'){const r=(S.trash||[])[0];if(r&&r.type==='stn'&&r.data&&r.data.id===id){r.data._label=r.data.c||r.data.me||r.data.q||'（空白的一列）';stRefresh(r.data.u)}
+    save();renderStMain();renderCards();updateBadge();renderTrash();toast('已移到回收桶')}
   else if(t==='creset'){const c=S.cards.find(x=>x.id===id);if(c){c.level=0;c.due=Date.now();c.n=0;c.last=null;c.mtime=Date.now();save();renderCards();updateBadge();toast('排程已重設')}}
   else if(t==='q'){save();renderQ();renderTrash();toast('已移到回收桶')}
   else if(t==='mt'){save();renderMT();renderTrash();toast('已移到回收桶')}
@@ -1540,6 +1731,7 @@ document.getElementById('tabs').addEventListener('click',e=>{
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t===b));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
   window.scrollTo({top:0});
+  if(b.dataset.p==='textbooks')loadLessons();
 });
 
 /* ================= LIBRARY（主題 S.ucourses、卡片 S.units、頁面資料同步）================= */
@@ -2233,100 +2425,273 @@ setTimeout(()=>{if(!ghOn()||typeof indexedDB==='undefined')return;
   libFiles().forEach(x=>{if(x.f.dbs&&x.f.dbs.length)libPush(x.f.fid,{quiet:true}).catch(()=>{})})},5000);
 
 
-/* ================= TEXTBOOKS ================= */
+/* ================= TEXTBOOKS（2.0：照 60 週計畫讀原文書、寫自己的筆記）================= */
 function th(i){if(!S.themes[i])S.themes[i]={sec:{},sn:{},tsec:{},note:''};const t=S.themes[i];if(!t.sn)t.sn={};if(!t.tsec)t.tsec={};return t}
-function themeStat(i){
-  const t=S.themes[i]||{},sec=t.sec||{},c=C[i],keys=[];
-  c.me.forEach((_,j)=>keys.push('me-'+j));
-  let r=0,x=0;keys.forEach(k=>{const v=sec[k]||0;if(v>=1)r++;if(v===2)x++});
-  return{n:keys.length,r,x};
+/* 讀書計畫放在 epi-data 的 lessons/plan.json（私人 repo），這個公開的網站裡不放計畫內容；讀到後這台存一份副本 */
+let PLAN=[],PLAN0=new Date(2026,11,14).getTime(),planAt=0,planErr=false;const STEP=[2,7,30,90,180];
+const STL=['未讀','已讀','講得出來'];
+let stW=0,stNb=null,stOpenU=new Set(),stEdit=null,stGrpOpen=null,stDraft={},LES=[],lesAt=0;
+function curWeek(){return Math.min(PLAN.length,Math.max(1,Math.floor((Date.now()-PLAN0)/(7*DAY))+1))}
+function wkP(w){return PLAN[w-1]}
+function wT(w){const P=wkP(w);return P?P.t:''}
+function unitsOf(P){return (P.u||[]).map((x,i)=>({id:'w'+P.w+'d'+(i+1),w:P.w,day:x[0],secs:x[1]}))}
+function unitById(id){const m=/^w(\d+)d(\d+)$/.exec(id||'');if(!m)return null;const P=wkP(+m[1]);
+  /* 計畫還沒讀到（或改過）時，筆記仍照週次顯示 */
+  return (P&&unitsOf(P)[+m[2]-1])||{id:'w'+m[1]+'d'+m[2],w:+m[1],day:'第 '+m[2]+' 天',secs:'',lost:true}}
+function stuOf(id){return (S.stu||[]).find(x=>x.id===id)||null}
+function stuSt(id){const o=stuOf(id);return o?(o.st||0):0}
+function stuSet(id,patch){if(!Array.isArray(S.stu))S.stu=[];let o=stuOf(id);
+  if(!o){o={id,st:0,created:Date.now()};S.stu.push(o)}Object.assign(o,patch,{mtime:Date.now()});save();return o}
+function rowsOf(uid){return (S.stn||[]).filter(r=>r.u===uid).sort((a,b)=>(a.created||0)-(b.created||0))}
+const hasQ=r=>!!String(r&&r.q||'').trim();
+function unitQ(uid){return rowsOf(uid).filter(hasQ).length}
+function ansOf(id){return (S.sta||[]).find(x=>x.id===id)||null}
+function weekQ(P){let n=0;unitsOf(P).forEach(u=>n+=unitQ(u.id));
+  (P.rq||[]).forEach((_,i)=>{const a=ansOf('w'+P.w+'r'+(i+1));if(hasQ(a))n++});
+  const e=ansOf('w'+P.w+'e');if(hasQ(e))n++;return n}
+function chOf(P){return String(P.r||'').split('（')[0].split('。')[0].trim()}
+/* 講義：epi-data 的 lessons/index.json（用 Settings 的 GitHub 設定讀，點了在網站裡開）；自己填的網址優先 */
+const lnorm=x=>String(x||'').toLowerCase().replace(/[^a-z0-9一-鿿]+/g,'');
+function lesWeek(w){return LES.filter(l=>l.week===w)}
+function lesFor(u){const L=lesWeek(u.w);if(L.length<2)return L;
+  const parts=String(u.secs||'').split(/[、,;；]|\s等\d+節/).map(lnorm).filter(x=>x.length>2);
+  return L.filter(l=>l.sections.some(t=>{const k=lnorm(t);return k.length>2&&parts.some(p=>p===k||p.includes(k)||k.includes(p))}))}
+function lessonOf(u){const o=stuOf(u.id)||{};return{own:o.link||'',les:lesFor(u)}}
+function lesBtn(l){return `<button class="golink" data-open="${esc(l.file)}" title="${esc(l.file)}"><span>${esc(l.title)}</span>${l.pages?`<small style="opacity:.8;margin-left:4px">${esc(l.pages)}</small>`:''}</button>`}
+function nbOf(u){const o=stuOf(u.id)||{};return o.nb||nbBase(u)}
+function nbBase(u){
+  const P=wkP(u.w),ch=chOf(P);
+  return '我正在讀 Modern Epidemiology 第4版'+(ch?'的 '+ch:'')+'，這次的範圍是：'+u.secs+'。\n'
+    +'請只根據我上傳的原文書內容，用繁體中文（台灣用語）白話說明，重要術語保留英文：\n'
+    +'1. 照原文的順序，一段一段說明在講什麼，標出頁碼或圖表編號；\n'
+    +'2. 每個重要觀念各舉一個流行病學研究的例子；\n'
+    +'3. 列出這段最容易搞混的地方；\n'
+    +'4. 最後出三題不看書也要答得出來的問題。'}
+function lesParse(j){const arr=Array.isArray(j)?j:(j&&Array.isArray(j.lessons)?j.lessons:[]);
+  return arr.map(x=>{if(!x||typeof x!=='object')return null;
+    const w=parseInt(String(x.week==null?'':x.week).replace(/[^0-9]/g,''),10);let f=String(x.file||'').trim().replace(/^\.?\//,'');
+    if(!w||!f||/^[a-z]+:/i.test(f)||f.includes('..')||!/\.html?$/i.test(f))return null;if(!/^lessons\//.test(f))f='lessons/'+f;
+    const pg=x.pdfPages;
+    return{id:String(x.id||f),week:w,title:String(x.title||f.split('/').pop()).slice(0,80),file:f,chapter:String(x.chapter||''),
+      sections:(Array.isArray(x.sections)?x.sections:String(x.sections||'').split(/[、,;；]/)).map(String).filter(Boolean),
+      pages:pg==null||pg===''?'':('PDF p.'+(Array.isArray(pg)?pg.join('–'):String(pg))).slice(0,30)}}).filter(Boolean)}
+function planParse(j){const arr=Array.isArray(j)?j:(j&&Array.isArray(j.weeks)?j.weeks:[]),A=x=>Array.isArray(x)?x:[],T=x=>x==null?'':String(x);
+  const weeks=arr.filter(P=>P&&typeof P==='object'&&parseInt(P.w,10)>0).map(P=>({w:parseInt(P.w,10),d:T(P.d),t:T(P.t),g:T(P.g),r:T(P.r),
+    k:A(P.k).filter(Array.isArray).map(x=>[T(x[0]),T(x[1])]),u:A(P.u).filter(Array.isArray).map(x=>[T(x[0]),T(x[1])]),
+    x:A(P.x).map(T),rq:A(P.rq).map(T),es:T(P.es),en:T(P.en)})).sort((a,b)=>a.w-b.w).filter((P,i)=>P.w===i+1);
+  const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(T(j&&j.start));
+  return{weeks,start:m?new Date(+m[1],+m[2]-1,+m[3]).getTime():new Date(2026,11,14).getTime()}}
+function planSet(p){const k=JSON.stringify(p.weeks)+'|'+p.start;if(k===planSet.k)return false;planSet.k=k;
+  PLAN=p.weeks;PLAN0=p.start;if(!wkP(stW))stW=0;stGrpOpen=null;return true}
+function planRedraw(){if(document.getElementById('tbMain'))renderMethod();
+  if(document.getElementById('dueList')&&typeof renderCards==='function')renderCards();if(typeof updateBadge==='function')updateBadge()}
+function loadPlan(force){
+  if(!PLAN.length){try{const c=localStorage.getItem('epi-yaxin-plan');if(c)planSet(planParse(JSON.parse(c)))}catch(e){}}
+  if(typeof ghOn!=='function'||!ghOn()||typeof fetch!=='function')return;
+  if(!force&&Date.now()-planAt<10*60*1000)return;planAt=Date.now();
+  ghRaw('lessons/plan.json').then(t=>{const p=planParse(JSON.parse(t));if(!p.weeks.length)throw 0;planErr=false;
+    try{localStorage.setItem('epi-yaxin-plan',t)}catch(e){}
+    if(planSet(p))planRedraw()}).catch(()=>{if(!PLAN.length){planErr=true;planRedraw()}});
 }
+/* 計畫和講義一起讀（開站、設定好 GitHub、切到 Textbooks 時） */
+function loadLessons(force){
+  loadPlan(force);
+  if(!LES.length){try{const c=localStorage.getItem('epi-yaxin-lessons');if(c)LES=lesParse(JSON.parse(c))}catch(e){LES=[]}}
+  if(typeof ghOn!=='function'||!ghOn()||typeof fetch!=='function')return;
+  if(!force&&Date.now()-lesAt<10*60*1000)return;lesAt=Date.now();
+  ghRaw('lessons/index.json').then(t=>{const j=JSON.parse(t),L=lesParse(j);LES=L;
+    try{localStorage.setItem('epi-yaxin-lessons',JSON.stringify(L))}catch(e){}
+    if(document.getElementById('tbMain'))renderStMain()}).catch(()=>{});
+}
+function stProg(){let n=0,r=0,x=0;PLAN.forEach(P=>unitsOf(P).forEach(u=>{n++;const s=stuSt(u.id);if(s>=1)r++;if(s===2)x++}));return{n,r,x}}
+function setBar(v,b,a,n){document.getElementById(v).textContent=a+'/'+n;document.getElementById(b).style.width=(n?a/n*100:0)+'%'}
 function renderMethod(){
-  let tot=0,tr=0,tx=0;
-  C.forEach((c,i)=>{const st=themeStat(i);tot+=st.n;tr+=st.r;tx+=st.x});
-  document.getElementById('mValRead').textContent=tr+'/'+tot;
-  document.getElementById('mValExp').textContent=tx+'/'+tot;
-  document.getElementById('mBarRead').style.width=(tr/tot*100)+'%';
-  document.getElementById('mBarExp').style.width=(tx/tot*100)+'%';
-
-  const byBook=mFilter==='book';
-  let idx=C.map((c,i)=>i);
-  if(byBook)idx.sort((a,b)=>{const pa=partOf(C[a]),pb=partOf(C[b]);
-    if(pa!==pb)return (pa||9)-(pb||9);return minCh(C[a])-minCh(C[b])});
-  if(mFilter==='active')idx=idx.filter(i=>{const st=themeStat(i);return st.r>0&&st.x<st.n});
-
-  const gk=i=>byBook?partOf(C[i]):C[i].s, gl=k=>byBook?PART[k]:STAGE[k];
-  const tt={},rr={},xx={};
-  idx.forEach(i=>{const st=themeStat(i),k=gk(i);
-    tt[k]=(tt[k]||0)+st.n;rr[k]=(rr[k]||0)+st.r;xx[k]=(xx[k]||0)+st.x});
-
-  let html='',cur=null;
-  idx.forEach(i=>{
-    const c=C[i],t=th(i),k=gk(i);
-    if(mFilter!=='active'&&!qSec&&k!==cur){cur=k;
-      html+=`<div class="stagehdr"><span class="sn">${gl(k)}</span>
-        <span class="sv">Read ${rr[k]}/${tt[k]} · Explain ${xx[k]}/${tt[k]}</span></div>`}
-    const secs=(src,arr)=>{
-      let es=arr.map((a,j)=>({a,j}));
-      if(qSec)es=es.filter(o=>norm((src==='me'?'ME ':'HR ')+o.a[0]+' '+o.a[1]).includes(norm(qSec)));
-      if(!es.length)return '';
-      if(src==='hr')return `<details class="srcgrp fold" style="padding:0"><summary class="srclab" style="cursor:pointer">＋ CAUSAL INFERENCE: WHAT IF（補充）</summary><div class="secs">${
-        es.map(o=>{
-          const kk=src+'-'+o.j,v=t.sec[kk]||0,nt=t.sn[kk]||{},has=(nt.n||(nt.links||[]).some(l=>l.url))?' has':'';
-          const sid=i+'|'+kk,op=openSec===sid;
-          return `<div class="secwrap">
-            <button class="sec s${v}" data-t="${i}" data-k="${kk}"><span class="num">HR ${o.a[0]}</span><span class="ttl">${esc(o.a[1])}</span><span class="st">${ST[v]}</span></button>
-            <button class="npen${has}" data-note="${sid}" aria-expanded="${op}" title="筆記">✎</button></div>
-            ${op?`<div class="npanel">
-              <div class="linkrow top"><span class="ic">📝</span><textarea data-nf="${sid}|n" style="min-height:70px">${esc(nt.n||'')}</textarea></div>
-              ${linkEditor('sec',i+'~'+kk,nt.links)}
-              <div class="saverow"><button class="btn ghost mini" data-hold="secnote|${sid}" title="長按 1.5 秒清除" style="margin-right:auto">Clear</button>
-                <button class="btn mini" data-nsave="${sid}">Save</button></div></div>`:''}`;
-        }).join('')}</div></details>`;
-      return `<div class="srcgrp"><div class="srclab">MODERN EPIDEMIOLOGY 4E</div><div class="secs">${
-        es.map(o=>{
-          const kk=src+'-'+o.j,v=t.sec[kk]||0,nt=t.sn[kk]||{},has=(nt.n||(nt.links||[]).some(l=>l.url))?' has':'';
-          const sid=i+'|'+kk,op=openSec===sid;
-          return `<div class="secwrap">
-            <button class="sec s${v}" data-t="${i}" data-k="${kk}"><span class="num">${src==='me'?'ME '+o.a[0]:'HR '+o.a[0]}</span><span class="ttl">${esc(o.a[1])}</span><span class="st">${ST[v]}</span></button>
-            <button class="npen${has}" data-note="${sid}" aria-expanded="${op}" title="筆記">✎</button></div>
-            ${op?`<div class="npanel">
-              <div class="linkrow top"><span class="ic">📝</span><textarea data-nf="${sid}|n" style="min-height:70px">${esc(nt.n||'')}</textarea></div>
-              ${linkEditor('sec',i+'~'+kk,nt.links)}
-              <div class="saverow"><button class="btn ghost mini" data-hold="secnote|${sid}" title="長按 1.5 秒清除" style="margin-right:auto">Clear</button>
-                <button class="btn mini" data-nsave="${sid}">Save</button></div></div>`:''}`;
-        }).join('')}</div></div>`};
-    const body=secs('me',c.me)+secs('hr',c.hr);
-    if(qSec&&!body)return;
-    html+=`<div class="theme${(t.open||qSec)?' open':''}" id="th-${i}">
-      <div class="th-head" data-toggle="${i}">
-        <span class="th-emo">${c.e}</span>
-        <div class="th-name"><div class="en">${esc(c.en)}</div><div class="zh">${esc(c.zh)}</div></div>
-      </div>
-      <div class="th-body">${body}</div></div>`;
-  });
-  document.getElementById('themeList').innerHTML=html||`<div class="empty">沒有符合的主題。</div>`;
+  if(!PLAN.length){setBar('mValRead','mBarRead',0,0);setBar('mValExp','mBarExp',0,0);document.getElementById('tbWeeks').innerHTML='';
+    const on=typeof ghOn==='function'&&ghOn();
+    document.getElementById('tbMain').innerHTML=`<div class="empty">${!on?'讀書計畫放在 epi-data 的 lessons/plan.json。到 Settings 設定 GitHub 同步之後才看得到。'
+      :planErr?'讀不到 epi-data 的 lessons/plan.json。確認 Settings 的 GitHub 設定，或檔案還在不在。':'讀書計畫讀取中…'}</div>`;return}
+  if(!wkP(stW))stW=curWeek();
+  const pr=stProg();setBar('mValRead','mBarRead',pr.r,pr.n);setBar('mValExp','mBarExp',pr.x,pr.n);
+  renderStNav();renderStMain();
 }
-document.getElementById('themeList').addEventListener('click',e=>{
-  const sv=e.target.closest('[data-nsave]');
-  if(sv){openSec=null;saved();renderMethod();return}
-  const np=e.target.closest('[data-note]');
-  if(np){openSec=openSec===np.dataset.note?null:np.dataset.note;renderMethod();return}
-  const sc=e.target.closest('.sec');
-  if(sc){const t=th(+sc.dataset.t),k=sc.dataset.k;
-    t.sec[k]=((t.sec[k]||0)+1)%3;t.tsec[k]=Date.now();save();renderMethod();return}
-  const h=e.target.closest('[data-toggle]');
-  if(h){const i=+h.dataset.toggle;th(i).open=!th(i).open;save();renderMethod()}
+function renderStNav(){
+  const cw=curWeek(),groups=[];
+  PLAN.forEach(P=>{let g=groups[groups.length-1];if(!g||g.name!==P.g){g={name:P.g,ws:[]};groups.push(g)}g.ws.push(P)});
+  if(!stGrpOpen)stGrpOpen=new Set([wkP(stW).g]);
+  document.getElementById('tbWeeks').innerHTML=groups.map(g=>{
+    const tot=g.ws.reduce((s,P)=>s+unitsOf(P).length,0),done=g.ws.reduce((s,P)=>s+unitsOf(P).filter(u=>stuSt(u.id)===2).length,0);
+    return `<details class="stgrp" data-grp="${esc(g.name)}"${stGrpOpen.has(g.name)?' open':''}><summary>${esc(g.name.replace(/\s*W\d+–W\d+$/,''))}<span class="gc">${tot?done+'/'+tot:''}</span></summary>${
+    g.ws.map(P=>{const us=unitsOf(P),q=weekQ(P);
+      return `<button type="button" class="wk${us.length?'':' buf'}" data-wk="${P.w}" aria-current="${P.w===stW}">
+        <span class="wn">W${P.w}</span><span class="wt">${esc(P.t.replace(/（.*?）/g,''))}</span>
+        ${P.w===cw?'<span class="now">本週</span>':''}${q?`<span class="qn" title="還有 ${q} 個「？」">？${q}</span>`:''}
+        ${us.length?`<span class="dots">${us.map(u=>`<i class="s${stuSt(u.id)}"></i>`).join('')}</span>`:''}</button>`}).join('')}</details>`}).join('');
+}
+function nRowHTML(r){const f=(k,lab,cls)=>`<div class="cell${cls?' '+cls:''}"><span class="lbm">${lab}</span><textarea rows="1" data-sn="${r.id}|${k}" aria-label="${lab}">${esc(r[k]||'')}</textarea></div>`;
+  return `<div class="nr${hasQ(r)?' hasq':''}" data-row="${r.id}">${f('c','概念','w')}${f('me','我自己的話','w')}${f('loc','書上位置')}${f('ex','例子或圖號')}${f('q','？還不懂','w q')}
+    <button class="cx" data-hold="stn|${r.id}" title="長按 1.5 秒刪除這一列" aria-label="刪除這一列">✕</button></div>`}
+function unitHead(u){const s=stuSt(u.id),q=unitQ(u.id),n=rowsOf(u.id).length;
+  return `<span class="day">${esc(u.day)}</span>
+    <span class="secs">${esc(u.secs)}<span class="meta">${n?n+' 列筆記':'還沒有筆記'}</span></span>
+    ${q?`<span class="qbadge" title="這節還有 ${q} 個「？」">？${q}</span>`:''}
+    <button type="button" class="stst s${s}" data-st="${u.id}" title="點一下切換：未讀 → 已讀 → 講得出來">${['○','◐','●'][s]} ${STL[s]}</button>`}
+function unitHTML(u){
+  const op=stOpenU.has(u.id),q=unitQ(u.id);
+  let body='';
+  if(op){
+    const L=lessonOf(u),nb=nbOf(u),ed=stEdit===u.id,o=stuOf(u.id)||{};
+    let rows=rowsOf(u.id);
+    if(!rows.length){if(!stDraft[u.id])stDraft[u.id]='n'+uid();rows=[{id:stDraft[u.id]}]}
+    body=`<div class="stu-b">
+      <div class="tool" style="margin-top:12px"><div class="tl" style="margin-bottom:0;flex-wrap:wrap">📖 講義
+          <span class="tacts" style="margin:0;flex:1 1 auto">${L.les.map(lesBtn).join('')}${L.own?`<button class="golink" data-open="${esc(L.own)}"><span>我的連結</span> ↗</button>`:''}
+          ${L.les.length||L.own?'':`<span class="none" style="font-weight:400">${lesWeek(u.w).length?'這週的講義在最上面':'講義還沒做好，做好會出現在這裡'}</span>`}</span>
+          <button class="btn ghost mini" data-nbo="${u.id}" aria-expanded="${stNb===u.id}">🎧 NotebookLM</button>
+          <button class="iconb cx" data-sted="${u.id}" title="填自己的講義連結">✎</button></div>
+        ${ed?`<label class="f" style="margin-top:8px"><span>我自己的連結（網址或 repo 路徑，可留空）</span><input type="url" data-stf="${u.id}|link" value="${esc(o.link||'')}"></label>`:''}
+        ${stNb===u.id?`<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line)">
+          <div class="hint" style="margin:0 0 6px">貼到 NotebookLM 用的提示。可以直接改，清空就回到預設。講義裡也有自己的提示分頁。</div>
+          <textarea data-stf="${u.id}|nb" style="min-height:140px;font-size:13px">${esc(nb)}</textarea>
+          <div class="tacts"><button class="btn mini" data-copy="${u.id}">📋 複製提示</button></div></div>`:''}
+      </div>
+      <div class="ntbl" data-u="${u.id}">
+        <div class="nh"><span>概念</span><span>我自己的話</span><span>書上位置</span><span>例子或圖號</span><span class="qh">？還不懂</span><span></span></div>
+        ${rows.map(nRowHTML).join('')}
+        <button class="btn ghost mini addrow" data-addrow="${u.id}">＋ 新增一列</button>
+      </div>
+      ${q?`<p class="hint" style="margin:10px 0 0">還有 ${q} 個「？」，弄懂、把 ？ 欄清掉之後，才能標「講得出來」。</p>`:''}
+    </div>`}
+  return `<div class="stu${op?' open':''}${q?' hasq':''}" id="stu-${u.id}">
+    <div class="stu-h" data-tgl="${u.id}">${unitHead(u)}</div>${body}</div>`}
+function rqHTML(P,i,txt){const id='w'+P.w+'r'+(i+1),a=ansOf(id)||{};
+  return `<div class="rq${hasQ(a)?' hasq':''}" id="sta-${id}"><div class="qt"><span class="n">${i+1}.</span>${esc(txt)}</div>
+    <textarea data-sa="${id}|a" aria-label="我的回答">${esc(a.a||'')}</textarea>
+    <label class="qq"><span>？還不懂</span><textarea rows="1" data-sa="${id}|q">${esc(a.q||'')}</textarea></label></div>`}
+function stSearchHTML(){
+  const k=norm(qSec),hits=[],hl=s=>{const t=String(s||''),i=norm(t).indexOf(k);if(i<0)return esc(t.slice(0,90));
+    const a=Math.max(0,i-30);return (a?'…':'')+esc(t.slice(a,i))+'<mark>'+esc(t.slice(i,i+k.length))+'</mark>'+esc(t.slice(i+k.length,i+k.length+60))};
+  PLAN.forEach(P=>{
+    if(norm(P.t+' '+P.r).includes(k))hits.push({w:P.w,t:'週主題',s:hl(norm(P.t).includes(k)?P.t:P.r)});
+    (P.k||[]).forEach(x=>{if(norm(x[0]+' '+x[1]).includes(k))hits.push({w:P.w,t:'重點觀念',s:hl(x[0]+'：'+x[1])})});
+    unitsOf(P).forEach(u=>{if(norm(u.secs).includes(k))hits.push({w:P.w,u:u.id,t:u.day,s:hl(u.secs)})});
+  });
+  (S.stn||[]).forEach(r=>{const t=[r.c,r.me,r.loc,r.ex,r.q].join(' ');if(!norm(t).includes(k))return;const u=unitById(r.u);if(!u)return;
+    hits.push({w:u.w,u:u.id,r:r.id,t:'我的筆記',s:hl([r.c,r.me,r.ex,r.q].filter(Boolean).find(x=>norm(x).includes(k))||r.loc)})});
+  (S.sta||[]).forEach(a=>{const m=/^w(\d+)/.exec(a.id);if(!m||!norm((a.a||'')+' '+(a.q||'')).includes(k))return;
+    hits.push({w:+m[1],a:a.id,t:'我的回答',s:hl(norm(a.a||'').includes(k)?a.a:a.q)})});
+  return `<div class="srchinfo">搜尋「${esc(qSec)}」· ${hits.length} 筆</div>`+(hits.length?hits.slice(0,80).map(h=>
+    `<button class="sres" data-goto="${h.w}|${h.u||''}|${h.r||h.a||''}"><span class="w">W${h.w} · ${esc(h.t)}</span>${h.s}</button>`).join('')
+    :`<div class="empty">沒有找到。</div>`)}
+function renderStMain(){
+  if(!PLAN.length||!wkP(stW)){renderMethod();return}
+  const el=document.getElementById('tbMain'),P=wkP(stW),cw=curWeek(),us=unitsOf(P);
+  const bar=`<div class="stbar"><button class="tocb" data-drawer="tbNav">☰ 目錄</button><span class="cur">W${P.w} ${esc(P.t)}</span>
+    <button class="pn" data-wk="${P.w-1}" aria-label="上一週"${P.w>1?'':' disabled'}>‹</button><button class="pn" data-wk="${P.w+1}" aria-label="下一週"${P.w<PLAN.length?'':' disabled'}>›</button></div>`;
+  if(qSec){el.innerHTML=bar+stSearchHTML();return}
+  const rd=us.filter(u=>stuSt(u.id)>=1).length,xp=us.filter(u=>stuSt(u.id)===2).length,q=weekQ(P);
+  const xs=(P.x||[]).filter(s=>!(us.length&&/^週五：寫回想題/.test(s)));
+  const prev=wkP(P.w-1),next=wkP(P.w+1);
+  let h=bar+`<div class="wkhero"><div class="kick">W${P.w} · ${esc(P.d)} · ${esc(P.g.replace(/\s*W\d+–W\d+$/,''))}${P.w===cw?'<span class="now">本週</span>':''}</div>
+    <h2>${esc(P.t)}</h2>${P.r?`<div class="rng">${esc(P.r)}</div>`:''}
+    ${lesWeek(P.w).length?`<div class="tacts" style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">${lesWeek(P.w).map(lesBtn).join('')}</div>`:''}
+    <div class="stats">${us.length?`<span class="stat">已讀 <b>${rd}/${us.length}</b></span><span class="stat">講得出來 <b>${xp}/${us.length}</b></span>`:''}
+      <span class="stat${q?' q':''}">？ <b>${q}</b></span></div></div>`;
+  if((P.k||[]).length)h+=`<div class="sth">🔑 重點觀念</div><div class="kcard"><table class="ktab">${P.k.map(x=>`<tr><td>${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('')}</table></div>`;
+  if(us.length)h+=`<div class="sth">📖 這週讀什麼</div>`+us.map(unitHTML).join('');
+  if(xs.length)h+=`<div class="sth">🗓️ 這週安排</div><ul class="xlist">${xs.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`;
+  if((P.rq||[]).length)h+=`<div class="sth">✍️ 週五 回想題（不看書寫）</div>`+P.rq.map((t,i)=>rqHTML(P,i,t)).join('');
+  if(P.es){const id='w'+P.w+'e',a=ansOf(id)||{};
+    h+=`<div class="sth">📝 申論題</div><div class="rq${hasQ(a)?' hasq':''}" id="sta-${id}"><div class="qt">${esc(P.es)}</div>
+      <textarea data-sa="${id}|a" aria-label="我的大綱" style="min-height:110px">${esc(a.a||'')}</textarea>
+      <label class="qq"><span>？還不懂</span><textarea rows="1" data-sa="${id}|q">${esc(a.q||'')}</textarea></label>
+      <p class="hint" style="margin:8px 0 0">大綱寫在這裡，Review 的 Exam mode 勾「申論題」就會出這題。</p></div>`}
+  if(P.en)h+=`<div class="sth">🎧 英文</div><div class="ennote"><span>🗣️</span><span><b>${esc(P.en.split('；')[0])}</b>${P.en.includes('；')?'<br>'+esc(P.en.split('；').slice(1).join('；')):''}</span></div>`;
+  h+=`<div class="wkpn"><button data-wk="${P.w-1}"${prev?'':' disabled'}><b>‹ W${P.w-1}</b>${prev?esc(prev.t):''}</button><button data-wk="${P.w+1}"${next?'':' disabled'}><b>W${P.w+1} ›</b>${next?esc(next.t):''}</button></div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('textarea').forEach(autoH);
+}
+function autoH(t){if(!t||t.tagName!=='TEXTAREA')return;t.style.height='auto';if(t.scrollHeight)t.style.height=(t.scrollHeight+2)+'px'}
+function stRefresh(uidS){
+  const u=unitById(uidS);
+  if(u){const card=document.getElementById('stu-'+u.id);
+    if(card){const q=unitQ(u.id);card.classList.toggle('hasq',!!q);const hd=card.querySelector('.stu-h');if(hd)hd.innerHTML=unitHead(u)}}
+  const pr=stProg();setBar('mValRead','mBarRead',pr.r,pr.n);setBar('mValExp','mBarExp',pr.x,pr.n);
+  const P=wkP(stW),st=document.querySelector('#tbMain .wkhero .stats');
+  if(st&&P){const us=unitsOf(P),q=weekQ(P);
+    st.innerHTML=(us.length?`<span class="stat">已讀 <b>${us.filter(x=>stuSt(x.id)>=1).length}/${us.length}</b></span><span class="stat">講得出來 <b>${us.filter(x=>stuSt(x.id)===2).length}/${us.length}</b></span>`:'')
+      +`<span class="stat${q?' q':''}">？ <b>${q}</b></span>`}
+  renderStNav();
+}
+function drawer(id,on){const n=document.getElementById(id);if(!n)return;
+  const o=on==null?!n.classList.contains('on'):on;n.classList.toggle('on',o);
+  const s=document.querySelector('[data-scrim="'+id+'"]');if(s)s.classList.toggle('on',o)}
+function stGoWeek(w){if(!wkP(w))return;stW=w;const g=wkP(w).g;if(stGrpOpen)stGrpOpen.add(g);drawer('tbNav',false);renderMethod();window.scrollTo({top:0})}
+function stGoto(w,u,r){
+  const t=document.querySelector('.tab[data-p="textbooks"]');if(t&&t.getAttribute('aria-selected')!=='true')t.click();
+  if(qSec){qSec='';const i=document.getElementById('qSec');if(i)i.value=''}
+  stW=+w||stW;if(stGrpOpen&&wkP(stW))stGrpOpen.add(wkP(stW).g);if(u)stOpenU.add(u);drawer('tbNav',false);renderMethod();
+  const el=(r&&(document.querySelector('[data-row="'+r+'"]')||document.getElementById('sta-'+r)))||(u&&document.getElementById('stu-'+u));
+  if(el){if(el.scrollIntoView)el.scrollIntoView({block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1700)}
+  else window.scrollTo({top:0});
+}
+function stCycle(id){
+  const s=stuSt(id),q=unitQ(id);let n=(s+1)%3;
+  if(n===2&&q){toast('這節還有 '+q+' 個「？」，弄懂再標「講得出來」');n=0}
+  stuSet(id,{st:n});stRefresh(id);
+}
+function copyText(t){
+  const done=()=>toast('已複製，貼到 NotebookLM 就可以');
+  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();ok?done():toast('複製失敗，請長按文字自己複製')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}catch(e){fb()}
+}
+function stAddRow(u){
+  if(!Array.isArray(S.stn))S.stn=[];const now=Date.now(),r={id:'n'+uid(),u,c:'',me:'',loc:'',ex:'',q:'',created:now,mtime:now};
+  S.stn.push(r);save();stOpenU.add(u);renderStMain();stRefresh(u);
+  const t=document.querySelector('[data-row="'+r.id+'"] textarea');if(t&&t.focus)t.focus();
+}
+document.getElementById('p-textbooks').addEventListener('click',e=>{
+  if(hEl)return;
+  const g=e.target.closest('[data-goto]');if(g){const[w,u,r]=g.dataset.goto.split('|');stGoto(w,u,r);return}
+  const wk=e.target.closest('[data-wk]');if(wk){stGoWeek(+wk.dataset.wk);return}
+  const dr=e.target.closest('[data-drawer]');if(dr){drawer(dr.dataset.drawer);return}
+  const sc=e.target.closest('[data-scrim]');if(sc){drawer(sc.dataset.scrim,false);return}
+  const st=e.target.closest('[data-st]');if(st){stCycle(st.dataset.st);return}
+  const cp=e.target.closest('[data-copy]');if(cp){const u=unitById(cp.dataset.copy);if(u)copyText(nbOf(u));return}
+  const nbo=e.target.closest('[data-nbo]');if(nbo){stNb=stNb===nbo.dataset.nbo?null:nbo.dataset.nbo;renderStMain();return}
+  const ed=e.target.closest('[data-sted]');if(ed){stEdit=stEdit===ed.dataset.sted?null:ed.dataset.sted;renderStMain();return}
+  const ad=e.target.closest('[data-addrow]');if(ad){stAddRow(ad.dataset.addrow);return}
+  if(e.target.closest('button,textarea,input,select,a'))return;
+  const tg=e.target.closest('[data-tgl]');if(tg){const id=tg.dataset.tgl;stOpenU.has(id)?stOpenU.delete(id):stOpenU.add(id);if(stEdit===id)stEdit=null;renderStMain()}
 });
-document.getElementById('themeList').addEventListener('input',e=>{
-  const nf=e.target.closest('[data-nf]');
-  if(nf){const parts=nf.dataset.nf.split('|');const i=+parts[0],kk=parts[1],fld=parts[2];
-    const t=th(i);if(!t.sn[kk])t.sn[kk]={};t.sn[kk][fld]=nf.value;t.sn[kk].mtime=Date.now();save();return}
+document.getElementById('p-textbooks').addEventListener('toggle',e=>{
+  const d=e.target;if(!d||!d.dataset||!d.dataset.grp||!stGrpOpen)return;d.open?stGrpOpen.add(d.dataset.grp):stGrpOpen.delete(d.dataset.grp)},true);
+document.getElementById('p-textbooks').addEventListener('input',e=>{
+  const t=e.target;autoH(t);
+  const sn=t.closest('[data-sn]');
+  if(sn){const[id,k]=sn.dataset.sn.split('|');if(!Array.isArray(S.stn))S.stn=[];let r=S.stn.find(x=>x.id===id);
+    if(!r){const u=t.closest('[data-u]');if(!u)return;r={id,u:u.dataset.u,c:'',me:'',loc:'',ex:'',q:'',created:Date.now()};S.stn.push(r);delete stDraft[r.u]}
+    r[k]=t.value;r.mtime=Date.now();save();
+    if(k==='q'){const row=t.closest('.nr');if(row)row.classList.toggle('hasq',hasQ(r))}
+    return}
+  const sa=t.closest('[data-sa]');
+  if(sa){const[id,k]=sa.dataset.sa.split('|');if(!Array.isArray(S.sta))S.sta=[];let a=ansOf(id);
+    if(!a){a={id,a:'',q:'',created:Date.now()};S.sta.push(a)}a[k]=t.value;a.mtime=Date.now();save();
+    if(k==='q'){const b=t.closest('.rq');if(b)b.classList.toggle('hasq',hasQ(a))}
+    return}
+  const sf=t.closest('[data-stf]');
+  if(sf){const[id,k]=sf.dataset.stf.split('|');let v=t.value;
+    if(k==='nb'){const u=unitById(id);stuSet(id,{nb:(!v.trim()||(u&&v===nbBase(u)))?'':v})}
+    else stuSet(id,{[k]:v.trim()});return}
 });
-document.getElementById('mSeg').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;mFilter=b.dataset.f;
-  document.querySelectorAll('#mSeg button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderMethod();
+document.getElementById('p-textbooks').addEventListener('change',e=>{
+  const t=e.target,sn=t.closest('[data-sn]');
+  if(sn){const r=(S.stn||[]).find(x=>x.id===sn.dataset.sn.split('|')[0]);if(r){stRefresh(r.u);renderCards();updateBadge()}return}
+  const sa=t.closest('[data-sa]');if(sa){stRefresh('');renderCards();updateBadge();return}
+  const sf=t.closest('[data-stf]');if(sf&&/\|link$/.test(sf.dataset.stf))renderStMain();
 });
+window.addEventListener('resize',hdrH);
+function hdrH(){const h=document.querySelector('header.top');if(h&&h.offsetHeight)document.documentElement.style.setProperty('--hdrH',h.offsetHeight+'px')}
 
 /* ================= TAGS ================= */
 function renderTags(){
@@ -2678,8 +3043,88 @@ document.getElementById('savePaper').onclick=()=>{
   show('paperForm',false);saved();renderPapers();
 };
 
-/* ================= REVIEW ================= */
-function dueCards(){const n=Date.now();return S.cards.filter(c=>!c.past&&(!c.due||c.due<=n))}
+/* ================= REVIEW（2.0：卡片從讀書筆記和「？」長出來；評分 不會／？／會）================= */
+let rvView='today',gSort='due';
+/* 舊卡片的等級是 1.5 的 IVL 階梯（1,3,7,14,30,60,120 天），轉成 2.0 的 STEP 階梯（2,7,30,90,180 天）；到期日不動 */
+function migrateCards(){(S.cards||[]).forEach(c=>{if(c.sv===2)return;const L=[0,1,2,2,3,3,4];c.level=L[Math.min(6,Math.max(0,c.level||0))];c.sv=2})}
+function srsOf(id){return (S.srs||[]).find(x=>x.id===id)||null}
+function srsPut(id,o){if(!Array.isArray(S.srs))S.srs=[];let s=srsOf(id);if(!s){s={id};S.srs.push(s)}Object.assign(s,o,{mtime:Date.now()});return s}
+function genCards(){
+  const out=[];
+  (S.stn||[]).forEach(r=>{if(!String(r.c||'').trim())return;const u=unitById(r.u);if(!u)return;
+    const id='n:'+r.id,s=srsOf(id)||{},q=hasQ(r);
+    out.push({id,gen:'n',rid:r.id,u:u.id,w:u.w,day:u.day,q:r.c,loc:r.loc||'',a:r.me||'',ex:r.ex||'',qq:r.q||'',created:r.created||0,
+      level:s.level||0,n:s.n||0,last:s.last||null,due:s.due!=null?s.due:((r.created||0)+(q?0:2*DAY))})});
+  (S.sta||[]).forEach(a=>{const m=/^w(\d+)r(\d+)$/.exec(a.id);if(!m||!String(a.a||'').trim())return;const P=wkP(+m[1]);
+    const t=P?P.rq[+m[2]-1]:(PLAN.length?'':'W'+m[1]+' 回想題 '+m[2]);if(!t)return;const id='a:'+a.id,s=srsOf(id)||{},q=hasQ(a);
+    out.push({id,gen:'a',aid:a.id,w:+m[1],day:'週五',q:t,loc:'',a:a.a,ex:'',qq:a.q||'',created:a.created||a.mtime||0,
+      level:s.level||0,n:s.n||0,last:s.last||null,due:s.due!=null?s.due:((a.created||a.mtime||0)+(q?0:2*DAY))})});
+  return out;
+}
+function essays(){return PLAN.filter(P=>P.es).map(P=>{const a=ansOf('w'+P.w+'e')||{};
+  return{id:'e:w'+P.w,gen:'e',w:P.w,day:'申論',q:P.es,a:a.a||'',qq:a.q||'',loc:'',ex:''}})}
+const qFirst=(x,y)=>(hasQ({q:y.qq})-hasQ({q:x.qq}))||((x.due||0)-(y.due||0));
+function dueCards(){const n=Date.now();
+  return S.cards.filter(c=>!c.past&&(!c.due||c.due<=n)).concat(genCards().filter(g=>g.due<=n)).sort(qFirst)}
+function srcPill(c){
+  if(c.gen)return `<span class="pill" style="color:var(--ac)">W${c.w} · ${esc(c.day)}${c.gen==='a'?' · 回想題':''}</span>`+(c.loc?`<span class="pill">📖 ${esc(c.loc)}</span>`:'');
+  return (c.theme>=0&&C[c.theme]?`<span class="pill pine">${C[c.theme].e} ${esc(C[c.theme].en)}</span>`:'')+'<span class="pill">手寫卡</span>'}
+function gotoOf(c){return c.gen==='n'?c.w+'|'+c.u+'|'+c.rid:(c.gen==='a'?c.w+'||'+c.aid:(c.gen==='e'?c.w+'||w'+c.w+'e':''))}
+function ansHTML(c){
+  if(!c.gen)return `<span>${esc(c.a)||'（沒寫答案）'}</span>`;
+  return `<span class="lab">${c.gen==='n'?'我自己的話':'我的回答'}</span>${esc(c.a)||'（還沒寫）'}`
+    +(c.ex?`<span class="lab">例子或圖號</span>${esc(c.ex)}`:'')
+    +(hasQ({q:c.qq})?`<span class="lab qline">？還不懂</span><span class="qline">${esc(c.qq)}</span>`:'')}
+function grade3HTML(id,lv){const nx=[0,1,2].map(g=>schedNext({level:lv},g).days);
+  return `<div class="grade3"><button class="g0" data-grade="${id}|0">不會<small>${nx[0]} 天</small></button><button class="g1" data-grade="${id}|1">？<small>${nx[1]} 天</small></button><button class="g2" data-grade="${id}|2">會<small>${nx[2]} 天</small></button></div>`}
+function schedNext(o,g){const lv=o.level||0;let nl,days;
+  if(g===2){nl=Math.min(lv+1,STEP.length);days=STEP[nl-1]}
+  else if(g===1){nl=lv;days=Math.max(1,Math.round((lv?STEP[lv-1]:2)/2))}
+  else{nl=0;days=1}
+  return{level:nl,days,due:Date.now()+days*DAY}}
+function gradeAny(c,g){
+  if(c.gen==='e')return;
+  const s=schedNext(c,g),now=Date.now();
+  if(c.gen){srsPut(c.id,{level:s.level,due:s.due,last:now,n:(c.n||0)+1})}
+  else{const real=S.cards.find(x=>x.id===c.id)||c;real.n=(real.n||0)+1;real.last=now;real.level=s.level;real.due=s.due;real.sv=2;real.mtime=now}
+  save();return s}
+function gradeCard(c,ok){if(!c)return;const g=ok===true?2:ok===false?0:+ok;const s=gradeAny(c,g);
+  flipped.delete(c.id);renderCards();updateBadge();
+  if(s)toast(g===2?'記住了，'+s.days+' 天後再見':g===1?'有點模糊，'+s.days+' 天後再看一次':'明天再來一次')}
+function dueRowHTML(c,on){const flip=flipped.has(c.id),q=hasQ({q:c.qq}),go=gotoOf(c);
+  return `<div class="due" data-flip="${esc(c.id)}"><div class="dq">${q?'<span class="qf" title="還有「？」">？</span>':''}<span class="t">${esc(c.q)}</span></div>
+    <div class="src">${srcPill(c)}${go?`<button class="gobk" data-goto="${go}">↩ 回到筆記</button>`:''}</div>
+    ${flip?`<div class="da">${ansHTML(c)}</div>${on?grade3HTML(esc(c.id),c.level||0):''}`:''}</div>`}
+function rvNav(){
+  const due=revOn()?dueCards().length:0,qn=rvQItems().length,gn=genCards().length+S.cards.length;
+  const it=(v,ic,lab,n,hot)=>`<button type="button" class="vnav" data-rv="${v}" aria-current="${rvView===v}">${ic} ${lab}<span class="vc${hot&&n?' hot':''}">${n==null?'':n}</span></button>`;
+  document.getElementById('rvNavList').innerHTML=it('today','📅','今天',due,true)+it('q','❓','待釐清',qn)+it('all','🗂️','全部卡片',gn)+it('exam','🎓','Exam mode',null)
+    +`<p class="gnote">卡片從 Textbooks 的筆記自動長出來：每一列有寫「概念」就是一張卡，有「？」的排最前面。回想題寫了答案也會變成卡。</p>`;
+  document.querySelectorAll('#p-review .rvsec').forEach(s=>s.classList.toggle('on',s.dataset.rvs===rvView));
+  const cur=document.getElementById('rvCur');if(cur)cur.textContent={today:'📅 今天',q:'❓ 待釐清',all:'🗂️ 全部卡片',exam:'🎓 Exam mode'}[rvView];
+}
+function rvQItems(){const L=[];
+  (S.stn||[]).forEach(r=>{if(!hasQ(r))return;const u=unitById(r.u);if(u)L.push({w:u.w,day:u.day,t:r.c||r.me||'（沒寫概念）',q:r.q,go:u.w+'|'+u.id+'|'+r.id,at:r.mtime||0})});
+  (S.sta||[]).forEach(a=>{if(!hasQ(a))return;const m=/^w(\d+)(r(\d+)|e)$/.exec(a.id);if(!m)return;const P=wkP(+m[1])||{rq:[],es:''},w=+m[1];
+    L.push({w,day:m[3]?'回想題 '+m[3]:'申論題',t:m[3]?P.rq[+m[3]-1]||'':P.es,q:a.q,go:w+'||'+a.id,at:a.mtime||0})});
+  return L.sort((a,b)=>a.w-b.w||b.at-a.at)}
+function renderRvQ(){const L=rvQItems(),el=document.getElementById('rvQList');
+  if(!L.length){el.innerHTML=`<div class="empty">沒有「？」。讀書時看不懂的地方，寫在筆記表格的「？還不懂」欄，就會出現在這裡。</div>`;return}
+  let h='',cw=0;L.forEach(x=>{if(x.w!==cw){cw=x.w;h+=`<div class="sth">W${x.w} ${esc(wT(x.w))}</div>`}
+    h+=`<div class="due" style="cursor:default;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:var(--surface)">
+      <div class="dq"><span class="qf">？</span><span class="t">${esc(x.t)}</span></div>
+      <div class="da" style="border-top:0;margin-top:4px;padding-top:0"><span class="qline">${esc(x.q)}</span></div>
+      <div class="src"><span class="pill">${esc(x.day)}</span><button class="gobk" data-goto="${x.go}">↩ 回到筆記</button></div></div>`});
+  el.innerHTML=h}
+function renderGen(){const el=document.getElementById('genList'),G=genCards(),on=revOn(),ref=on?Date.now():(S.revOffAt||Date.now());
+  const k=norm(qCard),L=G.filter(c=>!k||norm([c.q,c.a,c.ex,c.qq,c.loc,'W'+c.w].join(' ')).includes(k));
+  document.getElementById('genN').textContent=G.length;
+  if(!G.length){el.innerHTML=`<div class="empty">還沒有。在 Textbooks 的筆記表格寫下「概念」，這裡就會多一張卡。</div>`;return}
+  if(!L.length){el.innerHTML=`<div class="empty">沒有符合的卡片。</div>`;return}
+  const by={};L.forEach(c=>{(by[c.w]=by[c.w]||[]).push(c)});
+  el.innerHTML=Object.keys(by).map(Number).sort((a,b)=>b-a).map(w=>`<details class="tbgrp"${w===curWeek()||k?' open':''}><summary>W${w} ${esc(wT(w))}<span class="ct">${by[w].length}</span></summary>
+    <div class="duel">${by[w].sort(qFirst).map(c=>{const d=Math.ceil((c.due-ref)/DAY);
+      return dueRowHTML(c,on&&c.due<=ref).replace('<div class="src">',`<div class="src"><span class="pill${on&&c.due<=ref?' clay':''}">${on?(c.due<=ref?'今天要複習':d+' 天後'):'⏸️ '+(c.due<=ref?'到期':'剩 '+d+' 天')}</span>`)}).join('')}</div></details>`).join('')}
 function renderCards(){
   const due=dueCards(),on=revOn();
   const sw=document.getElementById('revSw');sw.setAttribute('aria-checked',on?'true':'false');
@@ -2688,16 +3133,26 @@ function renderCards(){
     :'已暫停'+(S.revOffAt?'（'+fmtMD(S.revOffAt)+' 起）':'')+'：不顯示紅點，打開後到期日順延暫停的天數';
   document.getElementById('dueCount').textContent=due.length;
   document.getElementById('startReview').disabled=!due.length;
-  document.getElementById('cardTotals').textContent='';
+  const nq=due.filter(c=>hasQ({q:c.qq})).length;
+  document.getElementById('cardTotals').textContent=due.length?('其中 '+due.filter(c=>c.gen).length+' 張來自讀書筆記'+(nq?'、'+nq+' 張還有「？」':'')):'';
+  const dl=document.getElementById('dueList');
+  dl.innerHTML=!on?'':due.length?`<div class="duel">${due.slice(0,40).map(c=>dueRowHTML(c,on)).join('')}</div>`
+    +(due.length>40?`<p class="hint">還有 ${due.length-40} 張，按 Start review 一次跑完。</p>`:'')
+    :`<div class="empty">今天沒有要複習的卡。</div>`;
   const sel=document.getElementById('cf-theme');
   if(!sel.options.length)sel.innerHTML='<option value="-1">— none —</option>'+C.map((c,i)=>`<option value="${i}">${c.e} ${esc(c.en)}</option>`).join('');
   document.getElementById('examPastN').textContent=S.cards.filter(x=>x.past).length;
   document.getElementById('examThemes').innerHTML=C.map((c,i)=>{
     const L=S.cards.filter(x=>x.theme===i);if(!L.length)return'';
     const pn=L.filter(x=>x.past).length;
-    return `<label class="chk"><input type="checkbox" value="${i}"><span style="flex:1">${c.e} ${esc(c.en)}</span><span class="ct">${L.length-pn}${pn?' · 考古 '+pn:''}</span></label>`}).join('')||`<p class="hint">還沒有綁定主題的卡片。</p>`;
+    return `<label class="chk"><input type="checkbox" value="${i}"><span style="flex:1">${c.e} ${esc(c.en)}</span><span class="ct">${L.length-pn}${pn?' · 考古 '+pn:''}</span></label>`}).join('')||`<p class="hint">還沒有綁定主題的手寫卡。</p>`;
+  const G=genCards(),stg=[];PLAN.forEach(P=>{if(!stg.includes(P.g))stg.push(P.g)});
+  document.getElementById('examStages').innerHTML=stg.map(g=>{const n=G.filter(c=>(wkP(c.w)||{}).g===g).length;if(!n)return'';
+    return `<label class="chk"><input type="checkbox" value="${esc(g)}"><span style="flex:1">📝 ${esc(g)}</span><span class="ct">${n}</span></label>`}).join('');
+  document.getElementById('examEssayN').textContent=essays().length;
+  rvNav();renderRvQ();renderGen();
   const el=document.getElementById('cardList');
-  if(!S.cards.length){el.innerHTML=`<div class="empty">還沒有卡片。</div>`;return}
+  if(!S.cards.length){el.innerHTML=`<div class="empty">還沒有手寫卡。</div>`;return}
   let a=S.cards.filter(c=>!qCard||norm([c.q,c.a,(c.links||[]).map(l=>l.label+' '+l.url).join(' '),(c.theme>=0&&C[c.theme])?C[c.theme].en+' '+C[c.theme].zh:'',c.past?'考古':''].join(' ')).includes(norm(qCard)));
   if(!a.length){el.innerHTML=`<div class="empty">沒有符合的卡片。</div>`;return}
   a=[...a];
@@ -2715,14 +3170,14 @@ function renderCards(){
         ${c.theme>=0&&C[c.theme]?`<span class="pill pine">${C[c.theme].e} ${esc(C[c.theme].en)}</span>`:''}
         ${c.past?'<span class="pill amber" title="考古卡不進每日排程，只在 Exam mode 勾「只跑考古題」時出現">🎓 考古</span>'
           :`<span class="pill ${overdue&&on?'clay':''}"${on?'':' title="暫停中，打開後才開始倒數"'}>${on?(overdue?'今天要複習':d+' 天後'):'⏸️ '+(overdue?'到期':'剩 '+d+' 天')}</span>
-        <span class="pill" title="間隔重複的等級 0–6">Lv${c.level||0} · 複習 ${c.n||0} 次</span>`}
+        <span class="pill" title="間隔重複的等級 0–5">Lv${c.level||0} · 複習 ${c.n||0} 次</span>`}
         <span style="flex:1"></span>
         <span class="cxg">
           <button class="cx e" data-cedit="${c.id}" title="編輯">✎</button>
           <button class="cx" data-hold="card|${c.id}" title="長按 1.5 秒刪除">✕</button></span></div>
       ${flip?`<div class="ans">${esc(c.a)||'（沒寫答案）'}</div>
         ${(c.links||[]).filter(l=>l.url).length?`<div class="row" style="margin-top:10px">${linkChips(c.links)}</div>`:''}
-        ${c.past||!on?'':`<div class="grade"><button data-grade="${c.id}|0">不會</button><button class="good" data-grade="${c.id}|1">會</button></div>`}`
+        ${c.past||!on?'':grade3HTML(c.id,c.level||0)}`
         :`<div class="flipcue">點卡片看答案</div>`}
       ${ed?`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
         <label class="f"><span>Question</span><textarea data-cf="${c.id}|q">${esc(c.q)}</textarea></label>
@@ -2743,22 +3198,20 @@ document.getElementById('cardList').addEventListener('change',e=>{
   const t=e.target.closest('[data-cft]');if(!t)return;
   const c=S.cards.find(x=>x.id===t.dataset.cft);if(c){c.theme=+t.value;c.mtime=Date.now();save();renderCards()}
 });
-function gradeCard(c,ok){
-  c.n=(c.n||0)+1;c.last=Date.now();
-  c.level=ok?Math.min((c.level||0)+1,IVL.length-1):Math.max((c.level||0)-2,0);
-  c.due=Date.now()+IVL[c.level]*DAY;c.mtime=Date.now();
-  flipped.delete(c.id);save();renderCards();updateBadge();
-  toast(ok?'下次 '+IVL[c.level]+' 天後':'退兩級，'+IVL[c.level]+' 天後再見');
-}
-document.getElementById('cardList').addEventListener('click',e=>{
+function cardAny(id){return S.cards.find(x=>x.id===id)||genCards().find(x=>x.id===id)||null}
+document.getElementById('p-review').addEventListener('click',e=>{
   if(hEl)return;
+  const go=e.target.closest('[data-goto]');if(go){const[w,u,r]=go.dataset.goto.split('|');stGoto(w,u,r);return}
+  const v=e.target.closest('[data-rv]');if(v){rvView=v.dataset.rv;drawer('rvNav',false);rvNav();window.scrollTo({top:0});return}
+  const dr=e.target.closest('[data-drawer]');if(dr){drawer(dr.dataset.drawer);return}
+  const sc=e.target.closest('[data-scrim]');if(sc){drawer(sc.dataset.scrim,false);return}
   const sv=e.target.closest('[data-csave]');
   if(sv){editCard=null;saved();renderCards();return}
   const ed=e.target.closest('[data-cedit]');
   if(ed){editCard=editCard===ed.dataset.cedit?null:ed.dataset.cedit;renderCards();return}
   const g=e.target.closest('[data-grade]');
-  if(g){const[id,ok]=g.dataset.grade.split('|');gradeCard(S.cards.find(x=>x.id===id),ok==='1');return}
-  if(e.target.closest('button')||e.target.closest('textarea')||e.target.closest('select')||e.target.closest('input'))return;
+  if(g){const p=g.dataset.grade.split('|'),gv=p.pop();gradeCard(cardAny(p.join('|')),+gv);return}
+  if(e.target.closest('button')||e.target.closest('textarea')||e.target.closest('select')||e.target.closest('input')||e.target.closest('summary'))return;
   const f=e.target.closest('[data-flip]');
   if(f){const id=f.dataset.flip;flipped.has(id)?flipped.delete(id):flipped.add(id);renderCards()}
 });
@@ -2772,7 +3225,7 @@ document.getElementById('saveCard').onclick=()=>{
   const q=document.getElementById('cf-q').value.trim();if(!q){toast('請填問題');return}
   S.cards.push({id:uid(),created:Date.now(),q,a:document.getElementById('cf-a').value.trim(),
     theme:+document.getElementById('cf-theme').value,links:[],
-    level:0,due:Date.now(),last:null,n:0});
+    level:0,due:Date.now(),last:null,n:0,sv:2});
   ['cf-q','cf-a'].forEach(i=>document.getElementById(i).value='');
   show('cardForm',false);saved();renderCards();updateBadge();
 };
@@ -2783,44 +3236,40 @@ function showCard(){
   if(qi>=queue.length){ov.classList.remove('on');renderCards();updateBadge();toast(examMode?'這一輪結束':'複習完成');return}
   const c=queue[qi];
   document.getElementById('ovProg').textContent=(qi+1)+' / '+queue.length;
-  document.getElementById('ovTheme').textContent=(c.past?'🎓 考古 · ':'')+(c.theme>=0&&C[c.theme]?C[c.theme].e+' '+C[c.theme].en:'—');
-  document.getElementById('ovQ').textContent=c.q;
-  const a=document.getElementById('ovA');a.textContent=c.a||'（沒寫答案）';a.classList.remove('on');
+  document.getElementById('ovTheme').textContent=c.gen?('W'+c.w+' · '+c.day+(c.gen==='e'?'':c.gen==='a'?' · 回想題':' · 筆記')+(hasQ({q:c.qq})?' · ？':''))
+    :(c.past?'🎓 考古 · ':'')+(c.theme>=0&&C[c.theme]?C[c.theme].e+' '+C[c.theme].en:'—');
+  document.getElementById('ovQ').textContent=c.q+(c.loc?'\n📖 '+c.loc:'');
+  const a=document.getElementById('ovA');a.innerHTML=ansHTML(c);a.classList.remove('on');
   document.getElementById('ovLink').innerHTML='';
   document.getElementById('ovFoot').innerHTML=`<button class="btn" id="ovShow">看答案</button>`;
   document.getElementById('ovShow').onclick=()=>{
     a.classList.add('on');
-    if(c.link)document.getElementById('ovLink').innerHTML=linkHTML(c.link);
-    document.getElementById('ovFoot').innerHTML=`<button class="btn ghost" id="ovBad">不會</button><button class="btn" id="ovGood">會</button>`;
-    document.getElementById('ovBad').onclick=()=>grade(false);
-    document.getElementById('ovGood').onclick=()=>grade(true);
+    const go=gotoOf(c);
+    document.getElementById('ovLink').innerHTML=(c.link?linkHTML(c.link):'')+(go?`<button class="gobk" data-ovgo="${go}">↩ 回到筆記</button>`:'');
+    const nx=examMode||c.gen==='e'?null:[0,1,2].map(g=>schedNext(c,g).days);
+    document.getElementById('ovFoot').innerHTML=`<div class="grade3"><button class="g0" id="ovBad">不會${nx?'<small>'+nx[0]+' 天</small>':''}</button><button class="g1" id="ovMid">？${nx?'<small>'+nx[1]+' 天</small>':''}</button><button class="g2" id="ovGood">會${nx?'<small>'+nx[2]+' 天</small>':''}</button></div>`;
+    document.getElementById('ovBad').onclick=()=>grade(0);
+    document.getElementById('ovMid').onclick=()=>grade(1);
+    document.getElementById('ovGood').onclick=()=>grade(2);
   };
 }
+document.getElementById('ovLink').addEventListener('click',e=>{const b=e.target.closest('[data-ovgo]');if(!b)return;
+  ov.classList.remove('on');const[w,u,r]=b.dataset.ovgo.split('|');stGoto(w,u,r);updateBadge()});
 function grade(ok){
-  const c=queue[qi];
-  if(!examMode){
-    const real=S.cards.find(x=>x.id===c.id);
-    if(real){real.n=(real.n||0)+1;real.last=Date.now();
-      real.level=ok?Math.min((real.level||0)+1,IVL.length-1):Math.max((real.level||0)-2,0);
-      real.due=Date.now()+IVL[real.level]*DAY}
-    if(!ok)queue.push(c);
-    save();
-  }
+  const g=ok===true?2:ok===false?0:+ok,c=queue[qi];
+  if(!examMode){gradeAny(c,g);if(g===0)queue.push(c)}
   qi++;showCard();
 }
 document.getElementById('startReview').onclick=()=>startQueue(dueCards(),false);
-/* 每日複習開關：關＝暫停；打開時把暫停的時間加回每張卡的到期日 */
+/* 每日複習開關：關＝暫停；打開時把暫停的時間加回每張卡的到期日（手寫卡和筆記卡都一樣） */
 function revSet(on){
   const now=Date.now();
   if(on===revOn())return;
   if(on){
     const off=S.revOffAt||now;let k=0;
-    S.cards.forEach(c=>{
-      if(c.past||!c.due)return;
-      const base=Math.max(off,c.created||0,c.last||0);
-      const sh=now-base;if(sh<=0)return;
-      c.due+=sh;c.mtime=now;k++;
-    });
+    const shift=(o,cr,set)=>{if(o.due==null)return;const base=Math.max(off,cr||0,o.last||0);const sh=now-base;if(sh<=0)return;set(o.due+sh);k++};
+    S.cards.forEach(c=>{if(c.past||!c.due)return;shift(c,c.created,d=>{c.due=d;c.mtime=now})});
+    genCards().forEach(g=>shift(g,g.created,d=>srsPut(g.id,{level:g.level,n:g.n,last:g.last,due:d})));
     S.revOn=true;S.revOffAt=0;S.revAt=now;
     const days=Math.round((now-off)/DAY);
     toast(days>0&&k?'已打開，'+k+' 張卡的到期日順延 '+days+' 天':'每日複習已打開');
@@ -2834,9 +3283,14 @@ document.getElementById('revSw').onclick=()=>revSet(!revOn());
 document.getElementById('startExam').onclick=()=>{
   const sel=[...document.querySelectorAll('#examThemes input:checked')].map(x=>+x.value);
   const po=document.getElementById('examPast').checked;
-  if(!sel.length&&!po){toast('先選主題或勾「只跑考古題」');return}
-  // 勾「只跑考古題」＝考古卡（有選主題就限那些主題）；沒勾＝選定主題的一般卡片
-  startQueue(S.cards.filter(c=>po?(c.past&&(!sel.length||sel.includes(c.theme))):(!c.past&&sel.includes(c.theme))),true);
+  const sg=[...document.querySelectorAll('#examStages input:checked')].map(x=>x.value);
+  const es=document.getElementById('examEssay').checked;
+  if(!sel.length&&!po&&!sg.length&&!es){toast('先勾範圍，或勾「只跑考古題」');return}
+  // 勾「只跑考古題」＝考古卡（有選主題就限那些主題）；沒勾＝選定主題的手寫卡；再加上勾選階段的筆記卡、申論題
+  let L=(sel.length||po)?S.cards.filter(c=>po?(c.past&&(!sel.length||sel.includes(c.theme))):(!c.past&&sel.includes(c.theme))):[];
+  L=L.concat(genCards().filter(c=>sg.includes((wkP(c.w)||{}).g)));
+  if(es)L=L.concat(essays());
+  startQueue(L,true);
 };
 document.getElementById('ovClose').onclick=()=>{ov.classList.remove('on');renderCards();updateBadge()};
 
@@ -4179,6 +4633,7 @@ document.getElementById('trashList').addEventListener('click',e=>{
     save();renderTrash();
     if(x.type==='paper')renderPapers();
     else if(x.type==='card'){renderCards();updateBadge()}
+    else if(x.type==='stn'){stRefresh(o.u);renderStMain();renderCards();updateBadge()}
     else if(x.type==='q')renderQ();
     else if(x.type==='mt')renderMT();
     else if(x.type==='dir')renderDIR();
@@ -4289,6 +4744,8 @@ function mergeState(inc){
   S.ucourses=applyTombs(mergeArr(S.ucourses||[],inc.ucourses||[]),tm);
   S.units=applyTombs(mergeArr(S.units||[],inc.units||[]),tm);
   S.themes=mergeThemes(S.themes,inc.themes);
+  ['stu','stn','sta','srs'].forEach(k=>{S[k]=applyTombs(mergeArr(S[k]||[],inc[k]||[]),tm)});
+  migrateCards();
   (inc.tagLib||[]).forEach(t=>{if(!S.tagLib.includes(t))S.tagLib.push(t)});
   (inc.cats||[]).forEach(x=>{if(x&&x.id&&!S.cats.some(y=>y.id===x.id))S.cats.push(x)});
   (inc.qcats||[]).forEach(x=>{if(x&&x.id&&!S.qcats.some(y=>y.id===x.id))S.qcats.push(x)});
@@ -4388,7 +4845,7 @@ async function orphScan(){
     const used=orphUsed();
     orphTrunc=!!j.truncated;
     orphans=(j.tree||[])
-      .filter(x=>x.type==='blob'&&(/\.html?$/i.test(x.path)||/^library\/.+\/img\/[^/]+\.(jpe?g|png|webp|gif)$/i.test(x.path))&&!used.has(x.path))
+      .filter(x=>x.type==='blob'&&(/\.html?$/i.test(x.path)||/^library\/.+\/img\/[^/]+\.(jpe?g|png|webp|gif)$/i.test(x.path))&&!used.has(x.path)&&!/^lessons\//.test(x.path))
       .sort((a,b)=>a.path.localeCompare(b.path))
       .map(x=>({path:x.path,sha:x.sha,size:x.size}));
     renderOrph();
@@ -4755,8 +5212,8 @@ document.getElementById('helpBox').innerHTML=`
   <tr><td><strong>Notes</strong></td><td>疑問（Questions）、筆記、資格考考古題</td></tr>
   <tr><td><strong>Library</strong></td><td>依主題收納自己產生的 HTML 頁面（課程預習包等）與圖片</td></tr>
   <tr><td><strong>Calendar</strong></td><td>論文進度、重要日期、課表</td></tr>
-  <tr><td><strong>Textbooks</strong></td><td>教科書各小節的閱讀進度與筆記</td></tr>
-  <tr><td><strong>Review</strong></td><td>間隔重複複習卡、考古卡、Exam mode</td></tr>
+  <tr><td><strong>Textbooks</strong></td><td>60 週讀書計畫：每週要讀的小節、講義、自己的筆記表格、回想題</td></tr>
+  <tr><td><strong>Review</strong></td><td>從讀書筆記和「？」長出來的複習卡、手寫卡、考古卡、Exam mode</td></tr>
   <tr><td><strong>Settings</strong></td><td>同步、備份、Google 日曆、分類與清理、使用說明、版本</td></tr>
 </tbody></table>
 <h4>資料怎麼在分頁之間流動</h4>
@@ -4905,10 +5362,22 @@ document.getElementById('helpBox').innerHTML=`
 
 <details class="card fold"><summary>📕 Textbooks</summary><div class="help">
 <ul>
-  <li>以 <strong>Modern Epidemiology 4e 為主軸</strong>；Causal Inference: What If 收在「＋ CAUSAL INFERENCE: WHAT IF（補充）」折疊區，<strong>不計入上方 Progress</strong>。</li>
-  <li>每個小節點一下換狀態：未讀 → 讀過 → 懂了。</li>
-  <li>右邊 ✎ 寫該節筆記和附件，有內容時會變色。</li>
-  <li>上方切換 Book order／Course order／In progress，搜尋框找章節。</li>
+  <li>照 <strong>60 週讀書計畫</strong>（2026-12-14 第 1 週）排，主軸是 Modern Epidemiology 4e。計畫放在 epi-data 的 <code>lessons/plan.json</code>，要先設定 GitHub 同步才看得到。左側目錄分五個階段，每週一行：<strong>本週</strong>標籤、三個小圓點是週一到週四的狀態（灰＝未讀、黃＝已讀、綠＝講得出來）、<strong>？N</strong> 是還沒弄懂的數量。</li>
+  <li>手機和平板（窄螢幕）目錄收在左邊，按 <strong>☰ 目錄</strong> 拉出來，‹ › 換週。</li>
+  <li>每週頁由上到下：週主題與範圍 → 🔑 重點觀念 → 📖 這週讀什麼（週一到週四各一張） → ✍️ 週五回想題 → 📝 申論題（第三階段） → 🎧 英文。</li>
+  <li>上方搜尋框同時找週主題、小節名稱、重點觀念和你自己的筆記，點結果直接跳過去。</li>
+</ul>
+<h4>每一天的小節</h4>
+<table><thead><tr><th>位置</th><th>做什麼</th></tr></thead><tbody>
+  <tr><td>右上狀態</td><td>點一下換：未讀 → 已讀 → 講得出來。還有「？」的小節不能標講得出來</td></tr>
+  <tr><td>📖 講義</td><td>epi-data 的 <code>lessons/</code> 資料夾有這節的講義就會出現，點了在網站裡打開（要先設定 GitHub 同步）；✎ 可以另外填自己的連結</td></tr>
+  <tr><td>🎧 NotebookLM 提示</td><td>📋 複製提示，貼到 NotebookLM；✎ 可以改成自己的版本，清空就回到預設</td></tr>
+  <tr><td>📝 筆記表格</td><td>概念、我自己的話、書上位置、例子或圖號、？還不懂；每格都可以空著，打字就自動存</td></tr>
+</tbody></table>
+<ul>
+  <li><strong>？還不懂</strong> 有寫字的那一列會變紅，小節、週和左側目錄都會顯示 ？ 的數量；弄懂了就把 ？ 欄清掉。</li>
+  <li>不要貼教科書的圖，寫<strong>圖號和頁碼</strong>就好（例如 Fig 3.2、p.45）。</li>
+  <li>＋ 新增一列；一列的 ✕ 長按 1.5 秒刪掉，會進回收桶。</li>
 </ul>
 </div></details>
 
@@ -4944,29 +5413,38 @@ document.getElementById('helpBox').innerHTML=`
 </div></details>
 
 <details class="card fold"><summary>🔁 Review</summary><div class="help">
+<ul>
+  <li>左側選單（窄螢幕按 <strong>☰ 選單</strong>）：<strong>📅 今天</strong>、<strong>❓ 待釐清</strong>、<strong>🗂️ 全部卡片</strong>、<strong>🎓 Exam mode</strong>。</li>
+  <li><strong>卡片從 Textbooks 的筆記長出來</strong>：筆記表格每一列有寫「概念」就是一張卡（正面＝概念和書上位置，背面＝我自己的話和例子）；回想題寫了答案也會變成卡。不用另外做卡。</li>
+  <li>有「？」的卡當天就到期、排在最前面；沒有「？」的兩天後第一次出現。</li>
+  <li>每張卡都有 <strong>↩ 回到筆記</strong>，直接跳回 Textbooks 那一列去改。</li>
+  <li>❓ 待釐清 列出所有還寫著「？」的筆記和回想題，依週次排。</li>
+  <li>手寫卡（自己新增的、Notes 的 ↑ Card）和 🎓 考古卡照舊，在 🗂️ 全部卡片的下半部。</li>
+</ul>
 <h4>每日複習開關</h4>
 <ul>
-  <li>Review 最上方的開關：<strong>開</strong>（綠）＝照排程複習，分頁顯示到期數的紅點；<strong>關</strong>（灰）＝暫停，不顯示紅點、收起 DUE TODAY 與 Start review。</li>
-  <li><strong>暫停期間不算天數</strong>：重新打開時，每張卡的到期日都順延暫停的天數，不會一打開就堆一大疊。</li>
+  <li>📅 今天最上方的開關：<strong>開</strong>（綠）＝照排程複習，分頁顯示到期數的紅點；<strong>關</strong>（灰）＝暫停，不顯示紅點、收起 DUE TODAY 與 Start review。</li>
+  <li><strong>暫停期間不算天數</strong>：重新打開時，每張卡（手寫卡和筆記卡）的到期日都順延暫停的天數。</li>
   <li>開關狀態跟著同步，各裝置一致。暫停時 Exam mode 照樣可以用。</li>
 </ul>
-<h4>間隔重複</h4>
-<table><thead><tr><th>等級</th><th>Lv0</th><th>Lv1</th><th>Lv2</th><th>Lv3</th><th>Lv4</th><th>Lv5</th><th>Lv6</th></tr></thead><tbody>
-  <tr><td>間隔（天）</td><td>1</td><td>3</td><td>7</td><td>14</td><td>30</td><td>60</td><td>120</td></tr>
+<h4>評分：不會／？／會</h4>
+<table><thead><tr><th>按</th><th>等級</th><th>下次</th></tr></thead><tbody>
+  <tr><td>會</td><td>+1</td><td>照等級：2 天 → 1 週 → 1 個月 → 3 個月 → 半年</td></tr>
+  <tr><td>？（有點模糊）</td><td>不變</td><td>目前間隔的一半（至少 1 天）</td></tr>
+  <tr><td>不會</td><td>回到 0</td><td>明天；這一輪最後再出一次</td></tr>
 </tbody></table>
-<ul>
-  <li>答「會」等級 +1、間隔拉長；答「不會」退兩級。點卡片翻面看答案。</li>
-  <li>卡片可從 Notes 的 <code>↑ Card</code> 產生，也可以直接新增；✎ 和 ✕ 在卡片右下角。</li>
-</ul>
+<ul><li>按鈕下面的小字是按了之後幾天再見。1.5 以前的手寫卡等級已換算到新的階梯，到期日不變。</li></ul>
 <h4>Exam mode 與考古卡</h4>
 <ul>
-  <li><strong>Exam mode</strong> 整批跑選定主題的卡片，<strong>不會改動任何卡的到期日</strong>。</li>
-  <li><strong>🎓 考古卡</strong>由 Notes 的「資格考」筆記自動產生，<strong>不進每日排程</strong>（不算 DUE TODAY、不能按會／不會）。</li>
+  <li><strong>Exam mode</strong> 整批跑勾選的範圍，<strong>不會改動任何卡的到期日</strong>。</li>
+  <li><strong>🎓 考古卡</strong>由 Notes 的「資格考」筆記自動產生，<strong>不進每日排程</strong>（不算 DUE TODAY、不能評分）。</li>
 </ul>
 <table><thead><tr><th>Exam mode 的選法</th><th>跑哪些卡</th></tr></thead><tbody>
   <tr><td>只勾 🎓 只跑考古題</td><td>全部考古卡</td></tr>
   <tr><td>勾 🎓 ＋ 選主題</td><td>那些主題的考古卡</td></tr>
-  <tr><td>不勾 🎓、只選主題</td><td>那些主題的一般卡片</td></tr>
+  <tr><td>不勾 🎓、只選主題</td><td>那些主題的手寫卡</td></tr>
+  <tr><td>勾階段</td><td>那個階段的讀書筆記卡</td></tr>
+  <tr><td>勾 📝 申論題</td><td>第三階段的申論題，背面是你在 Textbooks 寫的大綱</td></tr>
 </tbody></table>
 </div></details>
 
@@ -5090,8 +5568,8 @@ document.getElementById('helpBox').innerHTML=`
 function renderAll(){fillSelects();renderPFFields();renderTags();renderPapers();renderMethod();
   renderCards();renderTagBar();renderQ();renderMT();renderNt();renderLib();renderTT();renderProg();renderKD();renderGC();updateBadge();renderExportState();renderTrash();renderCatMgr();renderHelp()}
 (async()=>{
-  await load();purgeTrash();renderAll();
-  await ghLoadCfg();
+  await load();purgeTrash();hdrH();loadLessons();renderAll();
+  await ghLoadCfg();loadLessons(true);
   if(S.gcAuto&&S.gcId&&S.gcKey&&Date.now()-(S.gcLast||0)>6*3600*1000)gcFetchEvents(true);
   if(GH.auto&&ghOn())await ghPull(true);
   await snapshot(false);renderBackups();

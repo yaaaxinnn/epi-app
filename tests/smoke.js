@@ -13,9 +13,9 @@ setTimeout(()=>{
  const click=id=>{const e=D.getElementById(id);if(!e)return'MISSING:'+id;e.click();return'ok'};
  const set=(id,v)=>{const e=D.getElementById(id);if(!e)return'MISSING:'+id;e.value=v;return'ok'};
 
- // ① What If
- t('What If 標題無計數',()=>{const h=D.getElementById('themeList').innerHTML;
-   return h.includes('WHAT IF（補充）')&&!h.includes('補充 ·')});
+ // ① Textbooks（2.0 起是 60 週目錄；計畫放在 epi-data 的 lessons/plan.json，網站本身不帶計畫內容）
+ t('Textbooks 2.0：沒設定 GitHub 時說明計畫在 epi-data、不報錯',()=>{const n=D.querySelectorAll('#tbWeeks [data-wk]').length,h=D.getElementById('tbMain').textContent;
+   return n===0&&h.includes('lessons/plan.json')&&h.includes('Settings')||[n,h].join()});
 
  // ② 區塊標題
  t('Notes 用 blockhead 區隔',()=>{const p=D.getElementById('p-courses');
